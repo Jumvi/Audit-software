@@ -8,9 +8,9 @@ ThemeData lightMode = ThemeData(
     background:Color(0xfff5f5f5),
     onBackground:Color(0xfff5f5f5),
     primary: Colors.teal,
-    inversePrimary: Color(0xffeeeaea),
+    inversePrimary: Color(0xffd2d0d0),
     secondary: Colors.teal,
-    onSecondary: Color(0xff1A2432)
+    onSecondary: Color(0xff384964)
   ),
   appBarTheme: AppBarTheme(
     elevation: 0,
@@ -23,9 +23,9 @@ ThemeData darkMode = ThemeData(
     background: Color(0xff1A2432),
     onBackground:Color(0xfff5f5f5) ,
     primary: Colors.teal ,//Color(0x561D8171),
-    inversePrimary: Color(0xff1A2432),
+    inversePrimary: Color(0xff50678a),
     secondary: Colors.teal,
-    onSecondary: Color(0xfff5f5f5),
+    onSecondary: Color(0xffbad0ef),
   ),
   appBarTheme: AppBarTheme(
     backgroundColor: Colors.transparent,

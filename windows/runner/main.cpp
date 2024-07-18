@@ -4,9 +4,22 @@
 
 #include "flutter_window.h"
 #include "utils.h"
+#define WIN32_LEAN_AND_MEAN
+#include <shlobj.h>
+
+
+// Ajoutez ces lignes pour demander l'accès à la caméra
+#pragma comment(lib, "windowsapp")
+using namespace winrt::Windows::Media::Capture;
+
+void RequestCameraPermission() {
+    auto mediaCapture = MediaCapture();
+    mediaCapture.InitializeAsync();
+}
 
 int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
                       _In_ wchar_t *command_line, _In_ int show_command) {
+    RequestCameraPermission();
   // Attach to console when present (e.g., 'flutter run') or create a
   // new console when running with a debugger.
   if (!::AttachConsole(ATTACH_PARENT_PROCESS) && ::IsDebuggerPresent()) {

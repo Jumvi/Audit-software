@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:ngoka_software/generated/assets.dart';
 import 'package:ngoka_software/pages/menu_page/add_user_page.dart';
+import 'package:ngoka_software/pages/menu_page/users_page.dart';
 import 'package:ngoka_software/widgets/bold_text.dart';
 import 'package:ngoka_software/widgets/smol_text.dart';
 import 'package:ngoka_software/widgets/variables.dart';
@@ -23,7 +24,7 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,
       appBar: AppBar(
-        backgroundColor: Theme.of(context).highlightColor,
+        backgroundColor:Theme.of(context).colorScheme.inversePrimary,
         centerTitle: false,
         title: BoldText(text: "Ngoka Software"),
         actions: [
@@ -115,7 +116,7 @@ Widget homeItem(context) {
                       onTap: () => Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => AddUserPage(),
+                              builder: (context) => const AddUserPage(),
                             ),
                           ),
                       children: [
@@ -135,7 +136,14 @@ Widget homeItem(context) {
               const SizedBox(width: 60),
               Column(
                 children: [
-                  MyButton(isPrimary: false, children: [
+                  MyButton(
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const UsersPage(),
+                        ),
+                      ),
+                      isPrimary: false, children: [
                     Padding(
                       padding: const EdgeInsets.all(20.0),
                       child: Icon(

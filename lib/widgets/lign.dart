@@ -10,8 +10,8 @@ class Lign extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin:  EdgeInsets.only(left: indent, right: endIndent),
-      height: 0.5,
-      color: Theme.of(context).colorScheme.inversePrimary,
+      height: 0.8,
+      color:  Theme.of(context).colorScheme.inversePrimary,
     );
   }
 }

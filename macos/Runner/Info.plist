@@ -2,6 +2,26 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>com.apple.security.files.user-selected.read-only</key>
+    <true/>
+    <key>NSCameraUsageDescription</key>
+    <string>Nous avons besoin d'accéder à votre caméra pour capturer des photos.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Nous avons besoin d'accéder à votre Microphone.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Nous avons besoin d'accéder à votre Microphone.t</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Nous avons besoin d'accéder à votre Gallerie.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Nous avons besoin d'accéder à votre à la bibliothèque de photos pour sélectionner des photos et des vidéos.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Nous avons besoin d'accéder à vos documents pour sélectionner des fichiers.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Nous avons besoin d'accéder à vos téléchargements pour sélectionner des fichiers.</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Nous avons besoin d'accéder à votre bureau pour sélectionner des fichiers.</string>
+    <key>UIApplicationSupportsIndirectInputEvents</key>
+    <true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleExecutable</key>
