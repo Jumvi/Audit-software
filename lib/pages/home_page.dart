@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:ngoka_software/generated/assets.dart';
 import 'package:ngoka_software/pages/menu_page/add_user_page.dart';
+import 'package:ngoka_software/pages/menu_page/history_page.dart';
 import 'package:ngoka_software/pages/menu_page/users_page.dart';
 import 'package:ngoka_software/widgets/bold_text.dart';
 import 'package:ngoka_software/widgets/smol_text.dart';
@@ -165,7 +166,14 @@ Widget homeItem(context) {
             children: [
               Column(
                 children: [
-                  MyButton(isPrimary: false, children: [
+                  MyButton(
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const HistoryPage(),
+                        ),
+                      ),
+                      isPrimary: false, children: [
                     Padding(
                       padding: const EdgeInsets.all(20.0),
                       child: Icon(

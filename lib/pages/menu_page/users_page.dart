@@ -3,14 +3,18 @@ import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:ngoka_software/models/functions.dart';
+import 'package:ngoka_software/pages/menu_page/edit_user_page.dart';
 import 'package:ngoka_software/widgets/bold_text.dart';
 import 'package:ngoka_software/widgets/lign.dart';
 import 'package:ngoka_software/widgets/my_button.dart';
 
 import '../../models/class_manager/user_manager.dart';
 import '../../models/preferences_manager/shared_preferences.dart';
+import '../../widgets/pay.dart';
 import '../../widgets/smol_text.dart';
 import '../../widgets/variables.dart';
+import 'detail_user_page.dart';
 
 class UsersPage extends StatefulWidget {
   const UsersPage({super.key});
@@ -20,13 +24,20 @@ class UsersPage extends StatefulWidget {
 }
 
 class _UsersPageState extends State<UsersPage> {
+  TextEditingController searchController = TextEditingController();
   List<User> _users = [];
   List<int> _selectedUserIds = [];
+  bool _isSearch = false;
   bool _selectAll = false;
   String dropdownType = "";
   List<String> status = [
     "Active",
     "En cours",
+  ];
+  List<String> initMenu = [
+    "Details",
+    "Payer",
+    "Supprimer",
   ];
 
   @override
@@ -93,6 +104,12 @@ class _UsersPageState extends State<UsersPage> {
     return usersFilters;
   }
 
+  List<User> searchUsers(List<User> users, String search) {
+    List<User> usersSearch = [];
+    usersSearch = users.where((user) => user.name.contains(search)).toList();
+    return usersSearch;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -101,20 +118,74 @@ class _UsersPageState extends State<UsersPage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         centerTitle: false,
         automaticallyImplyLeading: false,
-        title: GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: Container(
-            padding:
-                const EdgeInsets.only(left: 10, top: 5, right: 10, bottom: 5),
-            decoration: BoxDecoration(
-              borderRadius: borderRadius_3,
-              border: Border.all(
-                width: 0.5,
-                color: Theme.of(context).colorScheme.primary,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            GestureDetector(
+              onTap: () => Navigator.pop(context),
+              child: Container(
+                padding: const EdgeInsets.only(
+                    left: 10, top: 5, right: 10, bottom: 5),
+                decoration: BoxDecoration(
+                  borderRadius: borderRadius_3,
+                  border: Border.all(
+                    width: 0.5,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+                child: SmolText(text: "Retour", size: 14),
               ),
             ),
-            child: SmolText(text: "Retour", size: 14),
-          ),
+            const Expanded(child: SizedBox()),
+            SizedBox(
+              width: MediaQuery.of(context).size.width * 0.6,
+              child: CupertinoSearchTextField(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10.0, horizontal: 10),
+                placeholder: "Recherche sur travailleur...",
+                placeholderStyle: const TextStyle(
+                  fontFamily: 'Figtree',
+                  letterSpacing: 0,
+                  decoration: TextDecoration.none,
+                  fontWeight: FontWeight.normal,
+                ),
+                style: const TextStyle(
+                  fontFamily: 'Figtree',
+                  letterSpacing: 0,
+                  decoration: TextDecoration.none,
+                  fontWeight: FontWeight.normal,
+                ),
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    width: 0.5,
+                    color: Theme.of(context).colorScheme.onSecondary,
+                  ),
+                  borderRadius: borderRadius_3,
+                ),
+                controller: searchController,
+                onChanged: (value) {
+                  setState(() {
+                    if (value != '') {
+                      _isSearch = true;
+                      _users = searchUsers(_users, value);
+                    } else {
+                      _isSearch = false;
+                      _loadUsers();
+                    }
+                  });
+                },
+                onTap: () {},
+                onSuffixTap: () {
+                  searchController.clear();
+                  AllFunction().closeKeyboard(context);
+                  setState(() => _isSearch = false);
+                  _loadUsers();
+                },
+                onSubmitted: (value) {},
+              ),
+            ),
+            const Expanded(child: SizedBox())
+          ],
         ),
       ),
       body: Column(
@@ -257,35 +328,35 @@ class _UsersPageState extends State<UsersPage> {
               title: Row(
                 children: [
                   SizedBox(
-                    width: 350,
+                    width: MediaQuery.of(context).size.width * 0.263,
                     child: SmolText(
                       text: 'Noms',
                       color: Theme.of(context).colorScheme.onSecondary,
                     ),
                   ),
                   SizedBox(
-                    width: 230,
+                    width: MediaQuery.of(context).size.width * 0.17,
                     child: SmolText(
                       text: 'Numéros',
                       color: Theme.of(context).colorScheme.onSecondary,
                     ),
                   ),
                   SizedBox(
-                    width: 300,
+                    width: MediaQuery.of(context).size.width * 0.223,
                     child: SmolText(
                       text: 'Département',
                       color: Theme.of(context).colorScheme.onSecondary,
                     ),
                   ),
                   SizedBox(
-                    width: 180,
+                    width: MediaQuery.of(context).size.width * 0.134,
                     child: SmolText(
                       text: 'Post',
                       color: Theme.of(context).colorScheme.onSecondary,
                     ),
                   ),
                   SizedBox(
-                    width: 150,
+                    width: MediaQuery.of(context).size.width * 0.08,
                     child: SmolText(
                       text: 'Status',
                       color: Theme.of(context).colorScheme.onSecondary,
@@ -322,7 +393,9 @@ class _UsersPageState extends State<UsersPage> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               SizedBox(
-                                width: 300,
+                                width:
+                                    MediaQuery.of(context).size.width * 0.263 -
+                                        50,
                                 child: SmolText(
                                   text: user.name[0].toUpperCase() +
                                       user.name.substring(1).toLowerCase(),
@@ -333,21 +406,21 @@ class _UsersPageState extends State<UsersPage> {
                             ],
                           ),
                           SizedBox(
-                            width: 230,
+                            width: MediaQuery.of(context).size.width * 0.17,
                             child: SmolText(
                               text: user.number[0].toUpperCase() +
                                   user.number.substring(1).toLowerCase(),
                             ),
                           ),
                           SizedBox(
-                            width: 300,
+                            width: MediaQuery.of(context).size.width * 0.223,
                             child: SmolText(
                               text: user.department[0].toUpperCase() +
                                   user.department.substring(1).toLowerCase(),
                             ),
                           ),
                           SizedBox(
-                            width: 180,
+                            width: MediaQuery.of(context).size.width * 0.134,
                             child: SmolText(
                               text: user.post[0].toUpperCase() +
                                   user.post.substring(1).toLowerCase(),
@@ -356,6 +429,7 @@ class _UsersPageState extends State<UsersPage> {
                           Container(
                             padding: const EdgeInsets.only(
                                 left: 10, top: 5, bottom: 5, right: 10),
+                            width: MediaQuery.of(context).size.width * 0.08,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                               borderRadius: borderRadius_3,
@@ -377,6 +451,70 @@ class _UsersPageState extends State<UsersPage> {
                         ],
                       ),
                       value: _selectedUserIds.contains(user.id),
+                      secondary: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          GestureDetector(
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => EditUserPage(user: user),
+                              ),
+                            ),
+                            child: const Icon(CupertinoIcons.pencil),
+                          ),
+                          sizedBox2,
+                          PopupMenuButton<int>(
+                            shape: RoundedRectangleBorder(
+                                borderRadius: borderRadius_3),
+                            color: Theme.of(context).colorScheme.background,
+                            padding: const EdgeInsets.all(0),
+                            elevation: 10,
+                            itemBuilder: (context) => List.generate(
+                              initMenu.length,
+                              (index) => PopupMenuItem<int>(
+                                value: index,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.only(
+                                        top: 5,
+                                        bottom: 5,
+                                        left: 10,
+                                        right: 10,
+                                      ),
+                                      margin: const EdgeInsets.only(
+                                          top: 5, bottom: 5),
+                                      child: SmolText(text: initMenu[index]),
+                                    ),
+                                    const Lign(indent: 0, endIndent: 0),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            onSelected: (value) async {
+                              if (value == 0) {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        DetailUserPage(user: user),
+                                  ),
+                                );
+                              } else if (value == 1) {
+                                showDialogPay(context, user);
+                              } else if (value == 2) {
+                                MyPreferences.removeUser(user.id);
+                                _loadUsers();
+                              }
+                            },
+                            child: const Icon(
+                              CupertinoIcons.ellipsis_vertical,
+                            ),
+                          ),
+                        ],
+                      ),
                       onChanged: (bool? value) {
                         if (value != null) {
                           _toggleUserSelection(user.id);

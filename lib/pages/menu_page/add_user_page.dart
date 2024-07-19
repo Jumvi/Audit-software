@@ -29,14 +29,6 @@ class _AddUserPageState extends State<AddUserPage> {
   TextEditingController post = TextEditingController();
   TextEditingController salary = TextEditingController();
 
-  // String dropdownType = '';
-  // List<String> hour = [
-  //   "1",
-  //   "3",
-  //   "5",
-  //   "8",
-  // ];
-
   double sumSalary = 0.0;
   bool _isChecked = false;
   String imagePath = '';
@@ -242,78 +234,6 @@ class _AddUserPageState extends State<AddUserPage> {
                       ),
                     ],
                   ),
-                  // const SizedBox(height: 30),
-                  // Row(
-                  //   crossAxisAlignment: CrossAxisAlignment.start,
-                  //   children: [
-                  //     const Icon(CupertinoIcons.clock_fill, size: 30),
-                  //     const SizedBox(width: 100),
-                  //     Expanded(
-                  //       child: Column(
-                  //         crossAxisAlignment: CrossAxisAlignment.start,
-                  //         children: [
-                  //           Row(
-                  //             children: [
-                  //               SmolText(text: "Heure de travail"),
-                  //               const Expanded(child: SizedBox()),
-                  //               SizedBox(
-                  //                 width: 240,
-                  //                 height: 35,
-                  //                 child: DropdownButtonFormField(
-                  //                   menuMaxHeight: 200,
-                  //                   decoration: InputDecoration(
-                  //                     contentPadding: const EdgeInsets.only(
-                  //                         left: 15,
-                  //                         right: 10,
-                  //                         top: 0,
-                  //                         bottom: 0),
-                  //                     enabledBorder: OutlineInputBorder(
-                  //                       gapPadding: 0,
-                  //                       borderRadius: borderRadius_3,
-                  //                       borderSide: BorderSide(
-                  //                         color: Theme.of(context)
-                  //                             .colorScheme
-                  //                             .onSecondary,
-                  //                       ),
-                  //                     ),
-                  //                     focusedBorder: OutlineInputBorder(
-                  //                       gapPadding: 0,
-                  //                       borderRadius: borderRadius_3,
-                  //                       borderSide: BorderSide(
-                  //                         color: Theme.of(context)
-                  //                             .colorScheme
-                  //                             .onSecondary,
-                  //                       ),
-                  //                     ),
-                  //                   ),
-                  //                   value: dropdownType,
-                  //                   onChanged: (String? newValue) {
-                  //                     setState(() {
-                  //                       dropdownType = newValue!;
-                  //                       sumSalary = double.parse(dropdownType) *
-                  //                           double.parse(salary.text.trim()) *
-                  //                           30;
-                  //                     });
-                  //                   },
-                  //                   items: hour.map<DropdownMenuItem<String>>(
-                  //                       (String value) {
-                  //                     return DropdownMenuItem<String>(
-                  //                       value: value,
-                  //                       child: SmolText(
-                  //                         text: '$value h',
-                  //                         size: 14,
-                  //                       ),
-                  //                     );
-                  //                   }).toList(),
-                  //                 ),
-                  //               ),
-                  //             ],
-                  //           )
-                  //         ],
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
                   const SizedBox(height: 30),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -328,8 +248,8 @@ class _AddUserPageState extends State<AddUserPage> {
                             fieldWidget(
                                 context: context,
                                 controller: salary,
-                                title: 'Salaire Mensuel',
-                                placeholder: 'entrez le salaire mensuel...',
+                                title: 'Taux horaire',
+                                placeholder: 'entrez le taux horaire...',
                                 onChanged: (value) {
                                   setState(() {
                                     sumSalary = double.parse(salary.text);
@@ -339,9 +259,9 @@ class _AddUserPageState extends State<AddUserPage> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
-                                BoldText(text: "Salaire Mensuel:"),
+                                BoldText(text: "Taux horaire:"),
                                 sizedBox2,
-                                BoldText(text: "$sumSalary \$"),
+                                BoldText(text: "$sumSalary \$/h"),
                               ],
                             ),
                           ],
