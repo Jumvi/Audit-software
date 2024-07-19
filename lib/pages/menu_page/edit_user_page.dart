@@ -86,6 +86,13 @@ class _EditUserPageState extends State<EditUserPage> {
       );
 
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(
+          builder: (context) =>  UsersPage(isReturn: true),
+        ),
+        (route) => false,
+      );
     } else {
       final snackBar = SnackBar(
         backgroundColor: Theme.of(context).colorScheme.onSecondary,
@@ -106,12 +113,7 @@ class _EditUserPageState extends State<EditUserPage> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         title: GestureDetector(
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const UsersPage(),
-            ),
-          ),
+          onTap: () => Navigator.pop(context),
           child: Container(
             padding:
                 const EdgeInsets.only(left: 10, top: 5, right: 10, bottom: 5),
@@ -288,6 +290,12 @@ class _EditUserPageState extends State<EditUserPage> {
                     ],
                   ),
                   const SizedBox(height: 50),
+                  Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                    SmolText(
+                      text: "Status",
+                    ),
+                  ]),
+                  sizedBox,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.start,

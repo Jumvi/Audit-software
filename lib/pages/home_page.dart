@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:ngoka_software/generated/assets.dart';
 import 'package:ngoka_software/pages/menu_page/add_user_page.dart';
 import 'package:ngoka_software/pages/menu_page/history_page.dart';
+import 'package:ngoka_software/pages/menu_page/storage_page.dart';
 import 'package:ngoka_software/pages/menu_page/users_page.dart';
 import 'package:ngoka_software/widgets/bold_text.dart';
 import 'package:ngoka_software/widgets/smol_text.dart';
@@ -10,6 +11,7 @@ import 'package:ngoka_software/widgets/variables.dart';
 import 'package:provider/provider.dart';
 
 import '../theme/theme_provider.dart';
+import '../widgets/lign.dart';
 import '../widgets/my_button.dart';
 
 class HomePage extends StatefulWidget {
@@ -25,7 +27,7 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,
       appBar: AppBar(
-        backgroundColor:Theme.of(context).colorScheme.inversePrimary,
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         centerTitle: false,
         title: BoldText(text: "Ngoka Software"),
         actions: [
@@ -83,6 +85,12 @@ Widget homeImageSplash(context) {
 }
 
 Widget homeItem(context) {
+  List<String> initMenu = [
+    "Statistiques",
+    "Payer",
+    "A propos",
+  ];
+
   return Center(
     child: Container(
       width: 500,
@@ -139,20 +147,21 @@ Widget homeItem(context) {
                 children: [
                   MyButton(
                       onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const UsersPage(),
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>  UsersPage(),
+                            ),
+                          ),
+                      isPrimary: false,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(20.0),
+                          child: Icon(
+                            CupertinoIcons.person_3_fill,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
                         ),
-                      ),
-                      isPrimary: false, children: [
-                    Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Icon(
-                        CupertinoIcons.person_3_fill,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
-                  ]),
+                      ]),
                   sizedBox,
                   SmolText(text: "Travailleurs")
                 ],
@@ -168,20 +177,21 @@ Widget homeItem(context) {
                 children: [
                   MyButton(
                       onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const HistoryPage(),
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const HistoryPage(),
+                            ),
+                          ),
+                      isPrimary: false,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(20.0),
+                          child: Icon(
+                            CupertinoIcons.calendar_today,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
                         ),
-                      ),
-                      isPrimary: false, children: [
-                    Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Icon(
-                        CupertinoIcons.calendar_today,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
-                  ]),
+                      ]),
                   sizedBox,
                   SmolText(text: "Historique"),
                   SmolText(text: "de Pay"),
@@ -193,9 +203,49 @@ Widget homeItem(context) {
                   MyButton(isPrimary: false, children: [
                     Padding(
                       padding: const EdgeInsets.all(20.0),
-                      child: Icon(
-                        CupertinoIcons.line_horizontal_3,
-                        color: Theme.of(context).colorScheme.primary,
+                      child: PopupMenuButton<int>(
+                        shape: RoundedRectangleBorder(
+                            borderRadius: borderRadius_3),
+                        color: Theme.of(context).colorScheme.background,
+                        padding: const EdgeInsets.all(0),
+                        elevation: 10,
+                        itemBuilder: (context) => List.generate(
+                          initMenu.length,
+                          (index) => PopupMenuItem<int>(
+                            value: index,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.only(
+                                    top: 5,
+                                    bottom: 5,
+                                    left: 10,
+                                    right: 10,
+                                  ),
+                                  margin:
+                                      const EdgeInsets.only(top: 5, bottom: 5),
+                                  child: SmolText(text: initMenu[index]),
+                                ),
+                                const Lign(indent: 0, endIndent: 0),
+                              ],
+                            ),
+                          ),
+                        ),
+                        onSelected: (value) async {
+                          if (value == 0) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const StoragePage(),
+                              ),
+                            );
+                          }
+                        },
+                        child: Icon(
+                          CupertinoIcons.line_horizontal_3,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
                       ),
                     ),
                   ]),

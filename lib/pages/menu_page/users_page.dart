@@ -4,6 +4,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:ngoka_software/models/functions.dart';
+import 'package:ngoka_software/pages/home_page.dart';
 import 'package:ngoka_software/pages/menu_page/edit_user_page.dart';
 import 'package:ngoka_software/widgets/bold_text.dart';
 import 'package:ngoka_software/widgets/lign.dart';
@@ -17,7 +18,8 @@ import '../../widgets/variables.dart';
 import 'detail_user_page.dart';
 
 class UsersPage extends StatefulWidget {
-  const UsersPage({super.key});
+   UsersPage({super.key, this.isReturn = false});
+  bool isReturn ;
 
   @override
   State<UsersPage> createState() => _UsersPageState();
@@ -50,7 +52,7 @@ class _UsersPageState extends State<UsersPage> {
   Future<void> _loadUsers() async {
     final users = await MyPreferences.getUsers();
     setState(() {
-      _users = users;
+      _users = users.reversed.toList();
     });
   }
 
@@ -122,7 +124,13 @@ class _UsersPageState extends State<UsersPage> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             GestureDetector(
-              onTap: () => Navigator.pop(context),
+              onTap: () =>!widget.isReturn? Navigator.pop(context):Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>  const HomePage(),
+                ),
+                    (route) => false,
+              ),
               child: Container(
                 padding: const EdgeInsets.only(
                     left: 10, top: 5, right: 10, bottom: 5),
@@ -402,7 +410,12 @@ class _UsersPageState extends State<UsersPage> {
                                 ),
                               ),
                               SmolText(
-                                  text: user.lastName, color: Colors.grey[500])
+                                text: user.lastName,
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSecondary
+                                    .withOpacity(0.7),
+                              )
                             ],
                           ),
                           SizedBox(
@@ -502,8 +515,18 @@ class _UsersPageState extends State<UsersPage> {
                                         DetailUserPage(user: user),
                                   ),
                                 );
-                              } else if (value == 1) {
-                                showDialogPay(context, user);
+                              } else if (value == 1 ) {
+                                if(user.isSign) {
+                                  showDialogPay(context, user);
+                                }else{
+                                  final snackBar = SnackBar(
+                                    backgroundColor: Theme.of(context).colorScheme.onSecondary,
+                                    content:
+                                    SmolText(text: 'Status Incorrecte !!!'),
+                                  );
+
+                                  ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                                }
                               } else if (value == 2) {
                                 MyPreferences.removeUser(user.id);
                                 _loadUsers();

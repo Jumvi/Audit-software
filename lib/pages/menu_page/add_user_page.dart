@@ -271,6 +271,14 @@ class _AddUserPageState extends State<AddUserPage> {
                   ),
                   const SizedBox(height: 50),
                   Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        SmolText(
+                          text: "Status",
+                        ),
+                      ]),
+                  sizedBox,
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

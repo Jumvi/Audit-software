@@ -1,21 +1,20 @@
 import 'dart:io';
 
-import 'package:dotted_border/dotted_border.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:ngoka_software/models/class_manager/user_manager.dart';
 import 'package:ngoka_software/models/functions.dart';
-import 'package:ngoka_software/pages/menu_page/edit_user_page.dart';
 import 'package:ngoka_software/widgets/bold_text.dart';
 import 'package:ngoka_software/widgets/lign.dart';
 import 'package:ngoka_software/widgets/my_button.dart';
 
 import '../../models/class_manager/pay_manager.dart';
-import '../../models/class_manager/user_manager.dart';
 import '../../models/preferences_manager/shared_preferences.dart';
-import '../../widgets/pay.dart';
+import '../../widgets/creat_pdf.dart';
 import '../../widgets/smol_text.dart';
 import '../../widgets/variables.dart';
-import 'detail_user_page.dart';
 
 class HistoryPage extends StatefulWidget {
   const HistoryPage({super.key});
@@ -30,10 +29,13 @@ class _HistoryPageState extends State<HistoryPage> {
   List<int> _selectedPayIds = [];
   bool _isSearch = false;
   bool _selectAll = false;
+  List<User> _users = [];
+  List<User> _usersPdf = [];
 
   @override
   void initState() {
     _loadPays();
+    _loadUsers();
     // TODO: implement initState
     super.initState();
   }
@@ -41,7 +43,20 @@ class _HistoryPageState extends State<HistoryPage> {
   Future<void> _loadPays() async {
     final pays = await MyPreferences.getPaysPerson();
     setState(() {
-      _pays = pays;
+      _pays = pays.reversed.toList();
+    });
+  }
+
+  Future<void> _loadUsers() async {
+    final users = await MyPreferences.getUsers();
+    setState(() {
+      _users = users.reversed.toList();
+    });
+  }
+
+  getUser(List<User> users, String name) {
+    setState(() {
+      _usersPdf = users.where((user) => user.name == name).toList();
     });
   }
 
@@ -80,13 +95,20 @@ class _HistoryPageState extends State<HistoryPage> {
   Future<void> _savePaysToPrefs(List<Pay> pays) async {
     await MyPreferences.clearPays(); // Efface tous les utilisateurs actuels
     for (var pay in pays) {
-      await MyPreferences.addPayPerson(pay); // Ajoute chaque utilisateur à nouveau
+      await MyPreferences.addPayPerson(
+          pay); // Ajoute chaque utilisateur à nouveau
     }
   }
 
   List<Pay> searchPays(List<Pay> pays, String search) {
     List<Pay> paysSearch = [];
     paysSearch = pays.where((pay) => pay.name.contains(search)).toList();
+    return paysSearch;
+  }
+
+  List<Pay> filterPayUser(List<Pay> pays, String name) {
+    List<Pay> paysSearch = [];
+    paysSearch = pays.where((pay) => pay.name.contains(name)).toList();
     return paysSearch;
   }
 
@@ -184,7 +206,6 @@ class _HistoryPageState extends State<HistoryPage> {
               ],
             ),
           ),
-          const SizedBox(height: 20),
           Padding(
             padding: const EdgeInsets.only(left: 30, right: 30),
             child: Row(
@@ -221,7 +242,7 @@ class _HistoryPageState extends State<HistoryPage> {
               title: Row(
                 children: [
                   SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.263,
+                    width: MediaQuery.of(context).size.width * 0.17,
                     child: SmolText(
                       text: 'Noms',
                       color: Theme.of(context).colorScheme.onSecondary,
@@ -235,7 +256,7 @@ class _HistoryPageState extends State<HistoryPage> {
                     ),
                   ),
                   SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.223,
+                    width: MediaQuery.of(context).size.width * 0.17,
                     child: SmolText(
                       text: 'Heure de service',
                       color: Theme.of(context).colorScheme.onSecondary,
@@ -249,7 +270,7 @@ class _HistoryPageState extends State<HistoryPage> {
                     ),
                   ),
                   SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.08,
+                    width: MediaQuery.of(context).size.width * 0.1,
                     child: SmolText(
                       text: 'Date',
                       color: Theme.of(context).colorScheme.onSecondary,
@@ -278,14 +299,19 @@ class _HistoryPageState extends State<HistoryPage> {
                             children: [
                               SizedBox(
                                 width:
-                                    MediaQuery.of(context).size.width * 0.263,
+                                    MediaQuery.of(context).size.width * 0.17,
                                 child: SmolText(
                                   text: pay.name[0].toUpperCase() +
                                       pay.name.substring(1).toLowerCase(),
                                 ),
                               ),
                               SmolText(
-                                  text: pay.lastname, color: Colors.grey[500])
+                                text: pay.lastname,
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSecondary
+                                    .withOpacity(0.7),
+                              )
                             ],
                           ),
                           SizedBox(
@@ -295,7 +321,7 @@ class _HistoryPageState extends State<HistoryPage> {
                             ),
                           ),
                           SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.223,
+                            width: MediaQuery.of(context).size.width * 0.17,
                             child: SmolText(
                               text: "${pay.hours} h",
                             ),
@@ -303,16 +329,37 @@ class _HistoryPageState extends State<HistoryPage> {
                           SizedBox(
                             width: MediaQuery.of(context).size.width * 0.134,
                             child: SmolText(
-                              text: pay.salary.toString(),
+                              text: "${pay.salary.toString()} \$",
                             ),
                           ),
                           SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.134,
+                            width: MediaQuery.of(context).size.width * 0.2,
                             child: SmolText(
                               text: pay.date.toString(),
                             ),
                           ),
                         ],
+                      ),
+                      secondary: GestureDetector(
+                        onTap: () {
+                          getUser(_users, pay.name);
+                          createPdf(pay, _usersPdf[0]);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.only(
+                              left: 10, top: 5, right: 10, bottom: 5),
+                          decoration: BoxDecoration(
+                            borderRadius: borderRadius_3,
+                            border: Border.all(
+                              width: 0.5,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                          ),
+                          child: SmolText(
+                            text: "Exporter PDF",
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                        ),
                       ),
                       value: _selectedPayIds.contains(pay.id),
                       onChanged: (bool? value) {
@@ -331,4 +378,11 @@ class _HistoryPageState extends State<HistoryPage> {
       ),
     );
   }
+
+// if (printing) {
+//   Navigator.pushReplacementNamed(context, "pages/home");
+//   await Printing.layoutPdf(
+//     onLayout: (PdfPageFormat format) async => pdf.save(),
+//   );
+// }
 }

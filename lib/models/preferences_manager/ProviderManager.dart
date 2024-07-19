@@ -2,19 +2,19 @@ import 'package:flutter/cupertino.dart';
 
 class ProviderManager extends ChangeNotifier{
 
-  bool _isPicture = false;
+  bool _isShow = false;
   String _messagePicture = '';
   bool _isPaused = true;
 
 
-  bool get isPicture => _isPicture;
+  bool get isShow => _isShow;
   String get messagePicture => _messagePicture;
 
   bool get isPaused => _isPaused;
 
 
-  set isPicture(bool value) {
-    _isPicture = value;
+  set isShow(bool value) {
+    _isShow = value;
     notifyListeners();
   }
   set messagePicture(String value) {

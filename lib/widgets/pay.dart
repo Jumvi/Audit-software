@@ -36,7 +36,7 @@ showDialogPay(BuildContext context, User user) {
       _loadPays();
       final snackBar = SnackBar(
         backgroundColor: Theme.of(context).colorScheme.primary,
-        content: SmolText(text: 'Enregistrement réussi'),
+        content: SmolText(text: 'Payement réussi'),
       );
 
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -56,8 +56,8 @@ showDialogPay(BuildContext context, User user) {
   return showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      backgroundColor: Theme.of(context).colorScheme.background,
-      surfaceTintColor: Theme.of(context).colorScheme.background,
+      backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      surfaceTintColor: Theme.of(context).colorScheme.inversePrimary,
       shape: RoundedRectangleBorder(
         borderRadius: borderRadius_2,
       ),
@@ -83,7 +83,7 @@ showDialogPay(BuildContext context, User user) {
                         borderRadius: borderRadius_3,
                         border: Border.all(
                           width: 0.5,
-                          color: Theme.of(context).colorScheme.inversePrimary,
+                          color: Theme.of(context).colorScheme.onSecondary,
                         ),
                       ),
                       placeholder: "entrez les heures de travail...",
@@ -94,7 +94,7 @@ showDialogPay(BuildContext context, User user) {
                         fontWeight: FontWeight.normal,
                       ),
                       placeholderStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.inversePrimary,
+                        color: Theme.of(context).colorScheme.onSecondary,
                         fontFamily: 'Figtree',
                         letterSpacing: 0,
                         decoration: TextDecoration.none,
