@@ -142,7 +142,7 @@ class _DetailUserPageState extends State<DetailUserPage>
                   child: Row(
                     children: [
                       SmolText(
-                        text: "Historique de pay",
+                        text: "Historique de Paie",
                         color: Theme.of(context).colorScheme.background,
                         size: 14,
                       ),
