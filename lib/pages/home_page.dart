@@ -194,7 +194,7 @@ Widget homeItem(context) {
                       ]),
                   sizedBox,
                   SmolText(text: "Historique"),
-                  SmolText(text: "de Pay"),
+                  SmolText(text: "de Paie"),
                 ],
               ),
               const SizedBox(width: 60),
