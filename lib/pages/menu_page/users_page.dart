@@ -5,7 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:ngoka_software/models/functions.dart';
 import 'package:ngoka_software/pages/home_page.dart';
-import 'package:ngoka_software/pages/menu_page/edit_user_page.dart';
+import 'package:ngoka_software/pages/other_menu/edit_user_page.dart';
 import 'package:ngoka_software/widgets/bold_text.dart';
 import 'package:ngoka_software/widgets/lign.dart';
 import 'package:ngoka_software/widgets/my_button.dart';
@@ -15,7 +15,7 @@ import '../../models/preferences_manager/shared_preferences.dart';
 import '../../widgets/pay.dart';
 import '../../widgets/smol_text.dart';
 import '../../widgets/variables.dart';
-import 'detail_user_page.dart';
+import '../other_menu/detail_user_page.dart';
 
 class UsersPage extends StatefulWidget {
    UsersPage({super.key, this.isReturn = false});

@@ -26,4 +26,9 @@ class AllFunction{
       return '';
     }
   }
+
+  String formatDateTime(DateTime now) {
+    String formattedDate = "${now.day}.${now.month}.${now.year}, ${now.hour}:${now.minute}";
+    return formattedDate;
+  }
 }

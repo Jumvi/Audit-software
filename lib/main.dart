@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:ngoka_software/models/preferences_manager/shared.dart';
 import 'package:ngoka_software/pages/home_page.dart';
+import 'package:ngoka_software/splash_screen.dart';
 import 'package:ngoka_software/theme/theme_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -44,10 +45,10 @@ class _MyAppState extends State<MyApp> {
       return MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: provider.themeData,
-        title: 'NgokaSoftware',
+        title: 'Ngoka SoftWare',
         initialRoute: '/',
         routes: {
-          '/': (context) => HomePage(),
+          '/': (context) => Splash(),
         },
       );
     });

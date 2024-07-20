@@ -244,7 +244,7 @@ class _HistoryPageState extends State<HistoryPage> {
                   SizedBox(
                     width: MediaQuery.of(context).size.width * 0.17,
                     child: SmolText(
-                      text: 'Noms',
+                      text: 'Nom',
                       color: Theme.of(context).colorScheme.onSecondary,
                     ),
                   ),
@@ -287,6 +287,7 @@ class _HistoryPageState extends State<HistoryPage> {
               itemCount: _pays.length,
               itemBuilder: (context, index) {
                 final pay = _pays[index];
+                String date = AllFunction().formatDateTime(pay.date);
                 return Column(
                   children: [
                     CheckboxListTile(
@@ -333,9 +334,9 @@ class _HistoryPageState extends State<HistoryPage> {
                             ),
                           ),
                           SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.2,
+                            width: MediaQuery.of(context).size.width * 0.1,
                             child: SmolText(
-                              text: pay.date.toString(),
+                              text: date,
                             ),
                           ),
                         ],

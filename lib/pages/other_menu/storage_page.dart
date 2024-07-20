@@ -1,19 +1,12 @@
-import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:ngoka_software/widgets/my_button.dart';
 import 'package:ngoka_software/widgets/smol_text.dart';
-import 'package:provider/provider.dart';
-
-import '../../generated/assets.dart';
-import '../../models/class_manager/pay_manager.dart';
-import '../../models/class_manager/user_manager.dart';
-import '../../models/preferences_manager/ProviderManager.dart';
-import '../../models/preferences_manager/shared_preferences.dart';
-import '../../widgets/bold_text.dart';
-import '../../widgets/variables.dart';
+import '../../../models/class_manager/pay_manager.dart';
+import '../../../models/class_manager/user_manager.dart';
+import '../../../models/preferences_manager/shared_preferences.dart';
+import '../../../widgets/variables.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class StoragePage extends StatefulWidget {
@@ -24,7 +17,6 @@ class StoragePage extends StatefulWidget {
 }
 
 class _StoragePageState extends State<StoragePage> {
-  bool _isChecked = false;
   List<Pay> _pays = [];
   List<User> _users = [];
   List<User> _usersTrue = [];

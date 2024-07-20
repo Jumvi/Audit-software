@@ -2,7 +2,9 @@
 class Assets {
   Assets._();
 
+  static const String assetsIcon = 'assets/icon.png';
+  static const String assetsSplash = 'assets/splash.png';
   static const String assetsLogo = 'assets/logo.png';
-  static const String assetsSignTrue= 'assets/sign_true.png';
   static const String assetsSignFalse = 'assets/sign_false.png';
+  static const String assetsSignTrue = 'assets/sign_true.png';
 }

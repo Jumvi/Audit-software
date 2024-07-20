@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:ngoka_software/generated/assets.dart';
 import 'package:ngoka_software/pages/menu_page/add_user_page.dart';
 import 'package:ngoka_software/pages/menu_page/history_page.dart';
-import 'package:ngoka_software/pages/menu_page/storage_page.dart';
 import 'package:ngoka_software/pages/menu_page/users_page.dart';
+import 'package:ngoka_software/pages/other_menu/about_page.dart';
 import 'package:ngoka_software/widgets/bold_text.dart';
 import 'package:ngoka_software/widgets/smol_text.dart';
 import 'package:ngoka_software/widgets/variables.dart';
@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 import '../theme/theme_provider.dart';
 import '../widgets/lign.dart';
 import '../widgets/my_button.dart';
+import 'other_menu/storage_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -29,7 +30,7 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         centerTitle: false,
-        title: BoldText(text: "Ngoka Software"),
+        title: BoldText(text: "Ngoka SoftWare"),
         actions: [
           Consumer<ThemeProvider>(
             builder: (context, provider, child) {
@@ -87,7 +88,6 @@ Widget homeImageSplash(context) {
 Widget homeItem(context) {
   List<String> initMenu = [
     "Statistiques",
-    "Payer",
     "A propos",
   ];
 
@@ -238,6 +238,13 @@ Widget homeItem(context) {
                               context,
                               MaterialPageRoute(
                                 builder: (context) => const StoragePage(),
+                              ),
+                            );
+                          }else if(value == 1){
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const AboutPage(),
                               ),
                             );
                           }

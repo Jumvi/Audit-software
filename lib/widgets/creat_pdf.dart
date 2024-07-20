@@ -8,6 +8,7 @@ import 'package:printing/printing.dart';
 
 import '../models/class_manager/pay_manager.dart';
 import '../models/class_manager/user_manager.dart';
+import '../models/functions.dart';
 
 void createPdf(Pay pay, User user) async {
   final pdf = pw.Document();
@@ -20,6 +21,8 @@ void createPdf(Pay pay, User user) async {
       user.number[0].toUpperCase() + user.number.substring(1).toLowerCase();
   String post =
       user.post[0].toUpperCase() + user.post.substring(1).toLowerCase();
+  String date = AllFunction().formatDateTime(pay.date);
+
   final font = await rootBundle.load("fonts/Figtree-Regular.ttf");
   final ttf = pw.Font.ttf(font);
 
@@ -79,7 +82,7 @@ void createPdf(Pay pay, User user) async {
                               child: pw.Container(
                                 width: 100,
                                 height: 100,
-                                color: PdfColors.blue200,
+                                color: PdfColors.grey,
                                 child: image != null
                                     ? pw.Image(image, fit: pw.BoxFit.cover)
                                     : pw.Center(
@@ -172,7 +175,7 @@ void createPdf(Pay pay, User user) async {
                                   pw.Text("Date: "),
                                   pw.SizedBox(width: 10),
                                   pw.Text(
-                                    pay.date.toString(),
+                                    date,
                                     style: pw.TextStyle(font: ttf),
                                   ),
                                 ],

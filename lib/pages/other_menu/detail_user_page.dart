@@ -39,8 +39,8 @@ class _DetailUserPageState extends State<DetailUserPage>
   bool _isChecked = false;
   String imagePath = '';
   List<Pay> _pays = [];
-  List<User> _users = [];
-  List<User> _usersPdf = [];
+  // List<User> _users = [];
+  // List<User> _usersPdf = [];
 
   @override
   void initState() {
@@ -53,14 +53,13 @@ class _DetailUserPageState extends State<DetailUserPage>
     salary = widget.user.salary;
     _isChecked = widget.user.isSign;
     _loadPays();
-    _loadUsers();
     _controller = AnimationController(
       duration: const Duration(milliseconds: 500),
       vsync: this,
     );
     _offsetAnimation = Tween<Offset>(
-      begin: Offset(0.0, 1.0),
-      end: Offset(0.0, 0.5),
+      begin: const Offset(0.0, 1.0),
+      end: const Offset(0.0, 0.5),
     ).animate(CurvedAnimation(
       parent: _controller,
       curve: Curves.easeInOut,
@@ -74,20 +73,6 @@ class _DetailUserPageState extends State<DetailUserPage>
     final filterPay = filterPayUser(pays, name);
     setState(() {
       _pays = filterPay.reversed.toList();
-    });
-  }
-
-  Future<void> _loadUsers() async {
-    final users = await MyPreferences.getUsers();
-    setState(() {
-      _users = users.reversed.toList();
-    });
-  }
-
-  getUser(List<User> users, String name) {
-    setState(() {
-      _usersPdf = users.where((user) => user.name == name).toList();
-      print(_usersPdf.length);
     });
   }
 
@@ -140,8 +125,6 @@ class _DetailUserPageState extends State<DetailUserPage>
               GestureDetector(
                 onTap: () {
                   _loadPays();
-                  _loadUsers();
-                  getUser(_users, widget.user.name);
                   _toggleContainer();
                   providerManager.isShow = true;
                 },
@@ -165,7 +148,7 @@ class _DetailUserPageState extends State<DetailUserPage>
                       ),
                       sizedBox2,
                       Icon(
-                        CupertinoIcons.doc_fill,
+                        CupertinoIcons.doc_plaintext,
                         color: Theme.of(context).colorScheme.background,
                         size: 20,
                       )
@@ -393,7 +376,7 @@ class _DetailUserPageState extends State<DetailUserPage>
                   child: historyPage(
                     context,
                     _pays,
-                    _usersPdf,
+                    widget.user,
                     _controller,
                   ),
                 ),
