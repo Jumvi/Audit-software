@@ -264,7 +264,7 @@ class _HistoryPageState extends State<HistoryPage> {
                     padding: const EdgeInsets.all(4),
                     child: Row(
                       children: [
-                        SmolText(text: "Status: "),
+                        SmolText(text: "Date: "),
                         sizedBox2,
                         SizedBox(
                           width: 120,
