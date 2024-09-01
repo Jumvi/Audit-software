@@ -1,30 +1,36 @@
 import 'package:flutter/cupertino.dart';
 
-class ProviderManager extends ChangeNotifier{
-
+class ProviderManager extends ChangeNotifier {
   bool _isShow = false;
   String _messagePicture = '';
-  bool _isPaused = true;
-
+  bool _isLoading = false;
+  bool _isFinish = false;
 
   bool get isShow => _isShow;
+
   String get messagePicture => _messagePicture;
 
-  bool get isPaused => _isPaused;
+  bool get isLoading => _isLoading;
 
+  bool get isFinish => _isFinish;
 
   set isShow(bool value) {
     _isShow = value;
     notifyListeners();
   }
+
   set messagePicture(String value) {
     _messagePicture = value;
     notifyListeners();
   }
 
+  set isLoading(bool value) {
+    _isLoading = value;
+    notifyListeners();
+  }
 
-  set isPaused(bool value) {
-    _isPaused = value;
+  set isFinish(bool value) {
+    _isFinish = value;
     notifyListeners();
   }
 }

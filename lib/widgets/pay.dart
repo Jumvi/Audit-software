@@ -1,16 +1,29 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:ngoka_software/models/class_manager/pay_manager.dart';
+import 'package:ngoka_software/models/preferences_manager/ProviderManager.dart';
 import 'package:ngoka_software/widgets/bold_text.dart';
+import 'package:ngoka_software/widgets/lign.dart';
+import 'package:ngoka_software/widgets/my_button.dart';
 import 'package:ngoka_software/widgets/smol_text.dart';
 import 'package:ngoka_software/widgets/variables.dart';
+import 'package:provider/provider.dart';
 
 import '../models/class_manager/user_manager.dart';
 import '../models/functions.dart';
 import '../models/preferences_manager/shared_preferences.dart';
 
 showDialogPay(BuildContext context, User user) {
-  TextEditingController numberHour = TextEditingController();
+  TextEditingController numberOfDaysOfSpecialLeave = TextEditingController();
+  TextEditingController dailyNumber = TextEditingController();
+  TextEditingController salaryAdvance = TextEditingController();
+  TextEditingController ipr = TextEditingController();
+  TextEditingController iere = TextEditingController();
+  TextEditingController advance_15 = TextEditingController();
+  String salaryMonthly = '';
+
   double sumSalary = 0.0;
   List<Pay> _pays = [];
 
@@ -19,18 +32,115 @@ showDialogPay(BuildContext context, User user) {
     return pays;
   }
 
-  Future<void> _addPay(String hours, double salary) async {
+  List<String> initMenu = [
+    "CDF",
+    "\$",
+  ];
+  String devise = initMenu[0];
+
+  DateTime? _selectedDate;
+
+  Future<void> _addPay() async {
     _pays = await _loadPays();
-    if (sumSalary != 0.0 && numberHour.text.isNotEmpty) {
-      DateTime now = DateTime.now();
+
+    double dailySeniorityRate = 0.0;
+    double monthlyBasicSalary = 0.0;
+    double monthlyTransport = 0.0;
+    double monthlySeniority = 0.0;
+    double leaveOfAbsence = 0.0;
+    double grossSalary = 0.0;
+    double taxableGross = 0.0;
+    double CNSS_employee = 0.0;
+    double taxableNet = 0.0;
+    double netSalary = 0.0;
+    double CNSS_employer = 0.0;
+    double total_CNSS = 0.0;
+    double inpp = 0.0;
+    double onem = 0.0;
+    double totalTaxesToPay = 0.0;
+
+    if (dailyNumber.text.isNotEmpty) {
+      dailySeniorityRate = double.parse(user.dailyRate) * 0.03;
+
+      monthlyBasicSalary =
+          double.parse(user.dailyRate) * double.parse(dailyNumber.text);
+
+      monthlyTransport =
+          double.parse(user.dailyTransport) * double.parse(dailyNumber.text);
+
+      monthlySeniority = dailySeniorityRate * double.parse(dailyNumber.text);
+
+      leaveOfAbsence = double.parse(user.dailyRate) *
+          double.parse(numberOfDaysOfSpecialLeave.text);
+
+      grossSalary = monthlyBasicSalary +
+          double.parse(user.accommodation) +
+          monthlyTransport +
+          monthlySeniority +
+          leaveOfAbsence;
+
+      taxableGross = grossSalary + monthlySeniority + leaveOfAbsence;
+
+      CNSS_employee = taxableGross * 0.05;
+
+      taxableNet = taxableGross - CNSS_employee;
+
+      netSalary = grossSalary -
+          CNSS_employee -
+          double.parse(ipr.text) -
+          double.parse(advance_15.text) -
+          double.parse(salaryAdvance.text);
+
+      CNSS_employer = taxableGross * 0.13;
+
+      total_CNSS = CNSS_employee + CNSS_employer;
+
+      inpp = taxableGross * 0.03;
+
+      onem = taxableGross * 0.002;
+
+      totalTaxesToPay = total_CNSS +
+          double.parse(ipr.text) +
+          double.parse(iere.text) +
+          inpp +
+          onem;
+
       final newPay = Pay(
         id: _pays.length,
         name: user.name,
-        lastname:user.lastName,
-        hourlyRate: user.salary,
-        hours: hours,
-        salary: salary,
-        date: now,
+        lastName: user.lastName,
+        number: user.number,
+        imagePath: user.imagePath,
+        department: user.department,
+        post: user.post,
+        registrationNumber: user.registrationNumber,
+        numberOfDaysOfSpecialLeave: numberOfDaysOfSpecialLeave.text,
+        dailyRate: user.dailyRate,
+        dailyTransport: user.dailyTransport,
+        accommodation: user.accommodation,
+        dailyNumber: dailyNumber.text,
+        salaryAdvance: salaryAdvance.text,
+        ipr: ipr.text,
+        iere: iere.text,
+        advance_15: advance_15.text,
+        salaryMonthly: salaryMonthly,
+        dailySeniorityRate: dailySeniorityRate,
+        monthlyBasicSalary: monthlyBasicSalary,
+        monthlyTransport: monthlyTransport,
+        monthlySeniority: monthlySeniority,
+        leaveOfAbsence: leaveOfAbsence,
+        grossSalary: grossSalary,
+        taxableGross: taxableGross,
+        CNSS_employee: CNSS_employee,
+        taxableNet: taxableNet,
+        netSalary: netSalary,
+        CNSS_employer: CNSS_employer,
+        total_CNSS: total_CNSS,
+        inpp: inpp,
+        onem: onem,
+        totalTaxesToPay: totalTaxesToPay,
+        date: _selectedDate!,
+        devise: devise,
       );
       await MyPreferences.addPayPerson(newPay);
       _loadPays();
@@ -40,7 +150,7 @@ showDialogPay(BuildContext context, User user) {
       );
 
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
-      Navigator.of(context).pop();
+      // Navigator.of(context).pop();
     } else {
       final snackBar = SnackBar(
         backgroundColor: Theme.of(context).colorScheme.onSecondary,
@@ -55,6 +165,7 @@ showDialogPay(BuildContext context, User user) {
   //show a dialog box to ask user to confirm to remove from cart
   return showDialog<bool>(
     context: context,
+    barrierDismissible: false,
     builder: (context) => AlertDialog(
       backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       surfaceTintColor: Theme.of(context).colorScheme.inversePrimary,
@@ -64,121 +175,215 @@ showDialogPay(BuildContext context, User user) {
       content: StatefulBuilder(
           // You need this, notice the parameters below:
           builder: (BuildContext context, StateSetter setState) {
-        return IntrinsicHeight(
-          child: Column(
-            children: [
-              SmolText(text: "Payement"),
-              sizedBox,
-              sizedBox,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SmolText(text: "Temps de travail (h):"),
-                  SizedBox(
-                    width: 80,
-                    child: CupertinoTextField(
-                      controller: numberHour,
-                      textAlign: TextAlign.center,
-                      decoration: BoxDecoration(
-                        borderRadius: borderRadius_3,
-                        border: Border.all(
-                          width: 0.5,
-                          color: Theme.of(context).colorScheme.onSecondary,
+        Future<void> _selectDate(BuildContext context) async {
+          final DateTime? picked = await showDatePicker(
+            context: context,
+            initialDate: DateTime.now(),
+            firstDate: DateTime(2000),
+            lastDate: DateTime(2101),
+          );
+          if (picked != null && picked != _selectedDate)
+            setState(() {
+              _selectedDate = picked;
+            });
+        }
+
+        return Consumer<ProviderManager>(
+            builder: (context, providerManager, child) {
+          return IntrinsicHeight(
+            child: Column(
+              children: [
+                SmolText(text: "Payement"),
+                sizedBox,
+                sizedBox,
+                sizedBox,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SmolText(text: 'Date'),
+                    sizedBox3,
+                    GestureDetector(
+                      onTap: () => _selectDate(context),
+                      child: Container(
+                        padding: EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          borderRadius: borderRadius_3,
+                          border: Border.all(
+                            width: 0.5,
+                            color: Theme.of(context).colorScheme.onSecondary,
+                          ),
+                        ),
+                        child: SmolText(
+                          text: _selectedDate == null
+                              ? 'Sélectionner une date'
+                              : AllFunction().formatDateTime(_selectedDate!),
                         ),
                       ),
-                      placeholder: "entrez les heures de travail...",
-                      style: const TextStyle(
-                        fontFamily: 'Figtree',
-                        letterSpacing: 0,
-                        decoration: TextDecoration.none,
-                        fontWeight: FontWeight.normal,
-                      ),
-                      placeholderStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.onSecondary,
-                        fontFamily: 'Figtree',
-                        letterSpacing: 0,
-                        decoration: TextDecoration.none,
-                        fontWeight: FontWeight.normal,
-                      ),
-                      onChanged: (value) {
-                        if (value != '') {
-                          setState(() {
-                            sumSalary =
-                                double.parse(user.salary) * double.parse(value);
-                          });
-                        } else {
-                          sumSalary = 0.0;
-                        }
-                      },
-                      onEditingComplete: () {
-                        if (numberHour.text != '') {
-                          setState(() {
-                            sumSalary = double.parse(user.salary) *
-                                double.parse(numberHour.text);
-                          });
-                        } else {
-                          sumSalary = 0.0;
-                        }
-                        AllFunction().closeKeyboard(context);
-                        Navigator.of(context).pop(true);
-                      },
                     ),
-                  ),
-                ],
-              ),
-              sizedBox,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SmolText(text: 'Taux horaire:'),
-                  sizedBox3,
-                  SmolText(
-                    text:
-                        "${user.salary[0].toUpperCase() + user.salary.substring(1).toLowerCase()} \$/h",
-                  ),
-                ],
-              ),
-              const SizedBox(height: 30),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(
-                    CupertinoIcons.money_dollar_circle_fill,
-                    size: 30,
-                  ),
-                  const SizedBox(width: 100),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      BoldText(text: "Salaire :"),
-                      sizedBox2,
-                      BoldText(text: "$sumSalary \$"),
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
+                  ],
+                ),
+                sizedBox,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SmolText(text: 'Devise'),
+                    sizedBox3,
+                    PopupMenuButton<int>(
+                      shape:
+                          RoundedRectangleBorder(borderRadius: borderRadius_3),
+                      color: Theme.of(context).colorScheme.background,
+                      padding: const EdgeInsets.all(0),
+                      elevation: 10,
+                      itemBuilder: (context) => List.generate(
+                        initMenu.length,
+                        (index) => PopupMenuItem<int>(
+                          value: index,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.only(
+                                  top: 5,
+                                  bottom: 5,
+                                  left: 10,
+                                  right: 10,
+                                ),
+                                margin:
+                                    const EdgeInsets.only(top: 5, bottom: 5),
+                                child: SmolText(text: initMenu[index]),
+                              ),
+                              const Lign(indent: 0, endIndent: 0),
+                            ],
+                          ),
+                        ),
+                      ),
+                      onSelected: (value) async {
+                        setState(() {
+                          devise = initMenu[value];
+                        });
+                      },
+                      child: Container(
+                          padding: EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            borderRadius: borderRadius_3,
+                            border: Border.all(
+                              width: 0.5,
+                              color: Theme.of(context).colorScheme.onSecondary,
+                            ),
+                          ),
+                          child: SmolText(text: devise)),
+                    ),
+                  ],
+                ),
+                sizedBox,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SmolText(text: 'Taux Journalier:'),
+                    sizedBox3,
+                    SmolText(
+                      text: "${user.dailyRate} \$/h",
+                    ),
+                  ],
+                ),
+                sizedBox,
+                payTextInputFrom(context, dailyNumber, "Nbre de jrs (j):"),
+                sizedBox,
+                payTextInputFrom(context, numberOfDaysOfSpecialLeave,
+                    "Nbre de jrs congé de circonstance:"),
+                sizedBox,
+                payTextInputFrom(context, salaryAdvance, "Avance sur salaire:"),
+                sizedBox,
+                payTextInputFrom(context, advance_15, "15aine:"),
+                sizedBox,
+                payTextInputFrom(context, iere,
+                    "IERE(Indemnité de Résidence et d’Éloignement):"),
+                sizedBox,
+                payTextInputFrom(
+                    context, ipr, "IPR(Impôt Professionnel sur les Revenus):"),
+                const SizedBox(height: 30),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    MaterialButton(
+                      onPressed: () {
+                        dailyNumber.clear();
+                        salaryAdvance.clear();
+                        ipr.clear();
+                        iere.clear();
+                        advance_15.clear();
+
+                        Navigator.of(context).pop();
+                      },
+                      child: SmolText(text: "Annuler"),
+                    ),
+                    sizedBox2,
+                    !providerManager.isLoading
+                        ? MaterialButton(
+                            onPressed: () {
+                              setState(() {
+                                providerManager.isLoading = true;
+                                print(providerManager.isLoading);
+                                Timer(const Duration(seconds: 3), () {
+                                  _addPay();
+                                  providerManager.isLoading = false;
+                                  providerManager.isFinish = true;
+                                });
+                              });
+                            },
+                            child: SmolText(
+                              text: "Générer",
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                          )
+                        : CupertinoActivityIndicator(
+                            color: Theme.of(context).colorScheme.primary),
+                  ],
+                )
+              ],
+            ),
+          );
+        });
       }),
-      actions: [
-        //cancel button
-        MaterialButton(
-          onPressed: () {
-            numberHour.clear();
-            Navigator.of(context).pop();
-          },
-          child: SmolText(text: "Annuler"),
-        ),
-        sizedBox2,
-        MaterialButton(
-          onPressed: () => _addPay(numberHour.text, sumSalary),
-          child: SmolText(
-            text: "Payer",
-            color: Theme.of(context).colorScheme.primary,
+    ),
+  );
+}
+
+Widget payTextInputFrom(
+    BuildContext context, TextEditingController controller, String title) {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      SmolText(text: title),
+      sizedBox2,
+      SizedBox(
+        width: 80,
+        child: CupertinoTextField(
+          controller: controller,
+          textAlign: TextAlign.center,
+          decoration: BoxDecoration(
+            borderRadius: borderRadius_3,
+            border: Border.all(
+              width: 0.5,
+              color: Theme.of(context).colorScheme.onSecondary,
+            ),
+          ),
+          placeholder: "0",
+          style: const TextStyle(
+            fontFamily: 'Figtree',
+            letterSpacing: 0,
+            decoration: TextDecoration.none,
+            fontWeight: FontWeight.normal,
+          ),
+          placeholderStyle: TextStyle(
+            color: Theme.of(context).colorScheme.onSecondary,
+            fontFamily: 'Figtree',
+            letterSpacing: 0,
+            decoration: TextDecoration.none,
+            fontWeight: FontWeight.normal,
           ),
         ),
-      ],
-    ),
+      ),
+    ],
   );
 }

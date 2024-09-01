@@ -3,20 +3,79 @@ import 'dart:convert';
 class Pay {
   final int id;
   final String name;
-  final String lastname;
-  final String hourlyRate;
-  final String hours;
-  final double salary;
+  final String lastName;
+  final String number;
+  final String imagePath;
+  final String department;
+  final String post;
+  final String registrationNumber;
+  final String numberOfDaysOfSpecialLeave;
+  final String dailyRate;
+  final String dailyTransport;
+  final String accommodation;
+
+  final String dailyNumber;
+  final String salaryAdvance;
+  final String ipr;
+  final String iere;
+  final String advance_15;
+  final String salaryMonthly;
+
+  final double dailySeniorityRate;
+  final double monthlyBasicSalary;
+  final double monthlyTransport;
+  final double monthlySeniority;
+  final double leaveOfAbsence;
+  final double grossSalary;
+  final double taxableGross;
+  final double CNSS_employee;
+  final double taxableNet;
+  final double netSalary;
+  final double CNSS_employer;
+  final double total_CNSS;
+  final double inpp;
+  final double onem;
+  final double totalTaxesToPay;
+
   final DateTime date;
+  final String devise;
 
   Pay({
     required this.id,
     required this.name,
-    required this.lastname,
-    required this.hourlyRate,
-    required this.hours,
-    required this.salary,
+    required this.lastName,
+    required this.number,
+    required this.imagePath,
+    required this.department,
+    required this.post,
+    required this.registrationNumber,
+    required this.numberOfDaysOfSpecialLeave,
+    required this.dailyRate,
+    required this.dailyTransport,
+    required this.accommodation,
+    required this.dailyNumber,
+    required this.salaryAdvance,
+    required this.ipr,
+    required this.iere,
+    required this.advance_15,
+    required this.salaryMonthly,
+    required this.dailySeniorityRate,
+    required this.monthlyBasicSalary,
+    required this.monthlyTransport,
+    required this.monthlySeniority,
+    required this.leaveOfAbsence,
+    required this.grossSalary,
+    required this.taxableGross,
+    required this.CNSS_employee,
+    required this.taxableNet,
+    required this.netSalary,
+    required this.CNSS_employer,
+    required this.total_CNSS,
+    required this.inpp,
+    required this.onem,
+    required this.totalTaxesToPay,
     required this.date,
+    required this.devise,
   });
 
   // Méthode pour convertir un objet Pay en map
@@ -24,11 +83,39 @@ class Pay {
     return {
       'id': id,
       'name': name,
-      'lastname': lastname,
-      'hourlyRate': hourlyRate,
-      'hours': hours,
-      'salary': salary,
+      'lastName': lastName,
+      'number': number,
+      'imagePath': imagePath,
+      'department': department,
+      'post': post,
+      'registrationNumber': registrationNumber,
+      'numberOfDaysOfSpecialLeave': numberOfDaysOfSpecialLeave,
+      'dailyRate': dailyRate,
+      'dailyTransport': dailyTransport,
+      'accommodation': accommodation,
+      'dailyNumber': dailyNumber,
+      'salaryAdvance': salaryAdvance,
+      'ipr': ipr,
+      'iere': iere,
+      'advance_15': advance_15,
+      'salaryMonthly': salaryMonthly,
+      'dailySeniorityRate': dailySeniorityRate,
+      'monthlyBasicSalary': monthlyBasicSalary,
+      'monthlyTransport': monthlyTransport,
+      'monthlySeniority': monthlySeniority,
+      'leaveOfAbsence': leaveOfAbsence,
+      'grossSalary': grossSalary,
+      'taxableGross': taxableGross,
+      'CNSS_employee': CNSS_employee,
+      'taxableNet': taxableNet,
+      'netSalary': netSalary,
+      'CNSS_employer': CNSS_employer,
+      'total_CNSS': total_CNSS,
+      'inpp': inpp,
+      'onem': onem,
+      'totalTaxesToPay': totalTaxesToPay,
       'date': date.toIso8601String(),
+      'devise': devise
     };
   }
 
@@ -37,11 +124,39 @@ class Pay {
     return Pay(
       id: map['id'],
       name: map['name'] ?? '',
-      lastname: map['lastname'] ?? '',
-      hourlyRate: map['hourlyRate'] ?? '',
-      hours: map['hours'] ?? '',
-      salary: map['salary']?.toDouble() ?? 0.0,
+      lastName: map['lastName'] ?? '',
+      number: map['number'] ?? '',
+      imagePath: map['imagePath'] ?? '',
+      department: map['department'] ?? '',
+      post: map['post'] ?? '',
+      registrationNumber: map['registrationNumber'] ?? '',
+      numberOfDaysOfSpecialLeave: map['numberOfDaysOfSpecialLeave'] ?? '',
+      dailyRate: map['dailyRate'] ?? '',
+      dailyTransport: map['dailyTransport'] ?? '',
+      accommodation: map['accommodation'] ?? '',
+      dailyNumber: map['dailyNumber'] ?? '',
+      salaryAdvance: map['salaryAdvance'] ?? '',
+      ipr: map['ipr'] ?? '',
+      iere: map['iere'] ?? '',
+      advance_15: map['advance_15'] ?? '',
+      salaryMonthly: map['salaryMonthly'] ?? '',
+      dailySeniorityRate: map['dailySeniorityRate'] ?? 0.0,
+      monthlyBasicSalary: map['monthlyBasicSalary'] ?? 0.0,
+      monthlyTransport: map['monthlyTransport'] ?? 0.0,
+      monthlySeniority: map['monthlySeniority'] ?? 0.0,
+      leaveOfAbsence: map['leaveOfAbsence'] ?? 0.0,
+      grossSalary: map['grossSalary'] ?? 0.0,
+      taxableGross: map['taxableGross'] ?? 0.0,
+      CNSS_employee: map['CNSS_employee'] ?? 0.0,
+      taxableNet: map['taxableNet'] ?? 0.0,
+      netSalary: map['netSalary'] ?? 0.0,
+      CNSS_employer: map['CNSS_employer'] ?? 0.0,
+      total_CNSS: map['total_CNSS'] ?? 0.0,
+      inpp: map['inpp'] ?? 0.0,
+      onem: map['onem'] ?? 0.0,
+      totalTaxesToPay: map['totalTaxesToPay'] ?? 0.0,
       date: DateTime.parse(map['date']),
+      devise: map['devise'] ?? 'CDF',
     );
   }
 

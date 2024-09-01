@@ -8,6 +8,7 @@ import '../../../models/class_manager/user_manager.dart';
 import '../../../models/preferences_manager/shared_preferences.dart';
 import '../../../widgets/variables.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+import 'package:syncfusion_flutter_charts/sparkcharts.dart';
 
 class StoragePage extends StatefulWidget {
   const StoragePage({super.key});

@@ -9,8 +9,11 @@ class User {
 
   final String department;
   final String post;
+  final String registrationNumber;
 
-  final String salary;
+  final String dailyRate;
+  final String dailyTransport;
+  final String accommodation;
   final bool isSign;
 
   User({
@@ -21,7 +24,10 @@ class User {
     required this.imagePath,
     required this.department,
     required this.post,
-    required this.salary,
+    required this.registrationNumber,
+    required this.dailyRate,
+    required this.dailyTransport,
+    required this.accommodation,
     required this.isSign,
   });
 
@@ -35,7 +41,10 @@ class User {
       'imagePath': imagePath,
       'department': department,
       'post': post,
-      'salary': salary,
+      'registrationNumber': registrationNumber,
+      'dailyRate': dailyRate,
+      'dailyTransport': dailyTransport,
+      'accommodation': accommodation,
       'isSign': isSign,
     };
   }
@@ -50,7 +59,10 @@ class User {
       imagePath: map['imagePath'],
       department: map['department'] ?? '',
       post: map['post'] ?? '',
-      salary: map['salary'] ?? '',
+      registrationNumber: map['registrationNumber'] ?? '',
+      dailyRate: map['dailyRate'] ?? '',
+      dailyTransport: map['dailyTransport'] ?? '',
+      accommodation: map['accommodation'],
       isSign: map['isSign'] ?? false,
     );
   }

@@ -27,7 +27,10 @@ class _AddUserPageState extends State<AddUserPage> {
   TextEditingController number = TextEditingController();
   TextEditingController department = TextEditingController();
   TextEditingController post = TextEditingController();
-  TextEditingController salary = TextEditingController();
+  TextEditingController registrationNumber = TextEditingController();
+  TextEditingController dailyRate = TextEditingController();
+  TextEditingController dailyTransport = TextEditingController();
+  TextEditingController accommodation = TextEditingController();
 
   double sumSalary = 0.0;
   bool _isChecked = false;
@@ -62,7 +65,10 @@ class _AddUserPageState extends State<AddUserPage> {
         imagePath: imagePath,
         department: department.text.trim().toLowerCase(),
         post: post.text.trim().toLowerCase(),
-        salary: sumSalary.toString(),
+        registrationNumber: registrationNumber.text.trim().toLowerCase(),
+        dailyRate: dailyRate.text.trim().toLowerCase(),
+        dailyTransport: dailyTransport.text.trim().toLowerCase(),
+        accommodation: accommodation.text.trim().toLowerCase(),
         isSign: _isChecked,
       );
       await MyPreferences.addUser(newUser);
@@ -146,7 +152,8 @@ class _AddUserPageState extends State<AddUserPage> {
                         children: [
                           CircleAvatar(
                             radius: 50,
-                            backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+                            backgroundColor:
+                                Theme.of(context).colorScheme.inversePrimary,
                             backgroundImage: imagePath != ''
                                 ? FileImage(
                                     File(imagePath),
@@ -229,6 +236,13 @@ class _AddUserPageState extends State<AddUserPage> {
                               title: 'Poste',
                               placeholder: 'entrez le poste...',
                             ),
+                            sizedBox,
+                            fieldWidget(
+                              context: context,
+                              controller: registrationNumber,
+                              title: 'Matricule',
+                              placeholder: 'entrez le matricule...',
+                            ),
                           ],
                         ),
                       ),
@@ -247,21 +261,35 @@ class _AddUserPageState extends State<AddUserPage> {
                           children: [
                             fieldWidget(
                                 context: context,
-                                controller: salary,
-                                title: 'Taux horaire',
-                                placeholder: 'entrez le taux horaire...',
+                                controller: dailyRate,
+                                title: 'Taux journalier',
+                                placeholder: 'entrez le taux journalier...',
                                 onChanged: (value) {
                                   setState(() {
-                                    sumSalary = double.parse(salary.text);
+                                    sumSalary = double.parse(dailyRate.text);
                                   });
                                 }),
+                            sizedBox,
+                            fieldWidget(
+                              context: context,
+                              controller: dailyTransport,
+                              title: 'Transport journalier',
+                              placeholder: 'entrez le transport journalier...',
+                            ),
+                            sizedBox,
+                            fieldWidget(
+                              context: context,
+                              controller: accommodation,
+                              title: 'Logement',
+                              placeholder: 'coût du logement...',
+                            ),
                             const SizedBox(height: 30),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
-                                BoldText(text: "Taux horaire:"),
+                                BoldText(text: "Taux journalier:"),
                                 sizedBox2,
-                                BoldText(text: "$sumSalary \$/h"),
+                                BoldText(text: "$sumSalary \$/j"),
                               ],
                             ),
                           ],
@@ -270,13 +298,11 @@ class _AddUserPageState extends State<AddUserPage> {
                     ],
                   ),
                   const SizedBox(height: 50),
-                  Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        SmolText(
-                          text: "Status",
-                        ),
-                      ]),
+                  Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                    SmolText(
+                      text: "Status",
+                    ),
+                  ]),
                   sizedBox,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,

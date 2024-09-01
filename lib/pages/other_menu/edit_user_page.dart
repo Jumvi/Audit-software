@@ -30,7 +30,10 @@ class _EditUserPageState extends State<EditUserPage> {
   TextEditingController number = TextEditingController();
   TextEditingController department = TextEditingController();
   TextEditingController post = TextEditingController();
-  TextEditingController salary = TextEditingController();
+  TextEditingController registrationNumber = TextEditingController();
+  TextEditingController dailyRate = TextEditingController();
+  TextEditingController dailyTransport = TextEditingController();
+  TextEditingController accommodation = TextEditingController();
 
   double sumSalary = 0.0;
   bool _isChecked = false;
@@ -46,9 +49,13 @@ class _EditUserPageState extends State<EditUserPage> {
     imagePath = widget.user.imagePath;
     department.text = widget.user.department;
     post.text = widget.user.post;
-    salary.text = widget.user.salary;
+    registrationNumber.text = widget.user.registrationNumber;
+    dailyRate.text = widget.user.dailyRate;
+    dailyTransport.text = widget.user.dailyTransport;
+    accommodation.text = widget.user.accommodation;
     _isChecked = widget.user.isSign;
-    sumSalary = double.parse(salary.text ?? "0.0");
+    print(_isChecked);
+    sumSalary = double.parse(dailyRate.text ?? "0.0");
     _loadUsers();
     super.initState();
   }
@@ -63,9 +70,14 @@ class _EditUserPageState extends State<EditUserPage> {
   Future<void> _updateUser(int userId) async {
     if (name.text.isNotEmpty &&
         lastName.text.isNotEmpty &&
+        number.text.isNotEmpty &&
         department.text.isNotEmpty &&
         post.text.isNotEmpty &&
-        sumSalary != 0.0) {
+        registrationNumber.text.isNotEmpty &&
+        dailyRate.text.isNotEmpty &&
+        dailyTransport.text.isNotEmpty &&
+        accommodation.text.isNotEmpty) {
+
       final updatedUser = User(
         id: userId,
         name: name.text.trim().toLowerCase(),
@@ -74,7 +86,10 @@ class _EditUserPageState extends State<EditUserPage> {
         imagePath: imagePath,
         department: department.text.trim().toLowerCase(),
         post: post.text.trim().toLowerCase(),
-        salary: sumSalary.toString(),
+        registrationNumber: registrationNumber.text.trim().toLowerCase(),
+        dailyRate: dailyRate.text.trim().toLowerCase(),
+        dailyTransport: dailyTransport.text.trim().toLowerCase(),
+        accommodation: accommodation.text.trim().toLowerCase(),
         isSign: _isChecked,
       );
       await MyPreferences.updateUser(updatedUser);
@@ -89,7 +104,7 @@ class _EditUserPageState extends State<EditUserPage> {
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(
-          builder: (context) =>  UsersPage(isReturn: true),
+          builder: (context) => UsersPage(isReturn: true),
         ),
         (route) => false,
       );
@@ -249,6 +264,13 @@ class _EditUserPageState extends State<EditUserPage> {
                               title: 'Poste',
                               placeholder: 'entrez le poste...',
                             ),
+                            sizedBox,
+                            fieldWidget(
+                              context: context,
+                              controller: registrationNumber,
+                              title: 'Matricule',
+                              placeholder: 'entrez le matricule...',
+                            ),
                           ],
                         ),
                       ),
@@ -267,21 +289,35 @@ class _EditUserPageState extends State<EditUserPage> {
                           children: [
                             fieldWidget(
                                 context: context,
-                                controller: salary,
-                                title: 'Taux horaire',
-                                placeholder: 'entrez le taux horaire...',
+                                controller: dailyRate,
+                                title: 'Taux journalier',
+                                placeholder: 'entrez le taux journalier...',
                                 onChanged: (value) {
                                   setState(() {
-                                    sumSalary = double.parse(salary.text);
+                                    sumSalary = double.parse(dailyRate.text);
                                   });
                                 }),
+                            sizedBox,
+                            fieldWidget(
+                              context: context,
+                              controller: dailyTransport,
+                              title: 'Transport journalier',
+                              placeholder: 'entrez le transport journalier...',
+                            ),
+                            sizedBox,
+                            fieldWidget(
+                              context: context,
+                              controller: accommodation,
+                              title: 'Logement',
+                              placeholder: 'coût du logement...',
+                            ),
                             const SizedBox(height: 30),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
-                                BoldText(text: "Taux horaire:"),
+                                BoldText(text: "Taux journalier:"),
                                 sizedBox2,
-                                BoldText(text: "$sumSalary \$/h"),
+                                BoldText(text: "$sumSalary \$/j"),
                               ],
                             ),
                           ],
@@ -310,6 +346,7 @@ class _EditUserPageState extends State<EditUserPage> {
                         value: _isChecked,
                         onChanged: (bool? value) {
                           setState(() {
+                            print(value);
                             _isChecked = value ?? false;
                           });
                         },

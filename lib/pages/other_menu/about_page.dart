@@ -8,7 +8,7 @@ import '../../../models/class_manager/pay_manager.dart';
 import '../../../models/class_manager/user_manager.dart';
 import '../../../models/preferences_manager/shared_preferences.dart';
 import '../../../widgets/variables.dart';
-import 'package:syncfusion_flutter_charts/charts.dart';
+// import 'package:syncfusion_flutter_charts/charts.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});

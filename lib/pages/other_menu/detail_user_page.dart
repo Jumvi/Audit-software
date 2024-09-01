@@ -33,12 +33,19 @@ class _DetailUserPageState extends State<DetailUserPage>
   String name = '';
   String lastName = '';
   String number = '';
+
   String department = '';
   String post = '';
-  String salary = '';
+  String registrationNumber = '';
+
+  String dailyRate = '';
+  String dailyTransport = '';
+  String accommodation = '';
   bool _isChecked = false;
+
   String imagePath = '';
   List<Pay> _pays = [];
+
   // List<User> _users = [];
   // List<User> _usersPdf = [];
 
@@ -50,7 +57,10 @@ class _DetailUserPageState extends State<DetailUserPage>
     imagePath = widget.user.imagePath;
     department = widget.user.department;
     post = widget.user.post;
-    salary = widget.user.salary;
+    registrationNumber = widget.user.registrationNumber;
+    dailyRate = widget.user.dailyRate;
+    dailyTransport = widget.user.dailyTransport;
+    accommodation = widget.user.accommodation;
     _isChecked = widget.user.isSign;
     _loadPays();
     _controller = AnimationController(
@@ -312,6 +322,38 @@ class _DetailUserPageState extends State<DetailUserPage>
                                           ),
                                         ],
                                       ),
+                                      sizedBox,
+                                      Row(
+                                        children: [
+                                          SmolText(text: 'Matricule:'),
+                                          sizedBox3,
+                                          SmolText(
+                                            text: registrationNumber,
+                                          ),
+                                        ],
+                                      ),
+                                      sizedBox,
+                                      sizedBox,
+                                      Row(
+                                        children: [
+                                          SmolText(
+                                              text: 'Transport journalier:'),
+                                          sizedBox3,
+                                          SmolText(
+                                            text: dailyTransport,
+                                          ),
+                                        ],
+                                      ),
+                                      sizedBox,
+                                      Row(
+                                        children: [
+                                          SmolText(text: 'Logement:'),
+                                          sizedBox3,
+                                          SmolText(
+                                            text: accommodation,
+                                          ),
+                                        ],
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -329,9 +371,9 @@ class _DetailUserPageState extends State<DetailUserPage>
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.end,
                                     children: [
-                                      BoldText(text: "Taux horaire:"),
+                                      BoldText(text: "Taux Journalier:"),
                                       sizedBox2,
-                                      BoldText(text: "$salary \$/h"),
+                                      BoldText(text: "$dailyRate \$/j"),
                                     ],
                                   ),
                                 ),
