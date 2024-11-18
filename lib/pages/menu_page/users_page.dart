@@ -393,7 +393,7 @@ class _UsersPageState extends State<UsersPage> {
                         children: [
                           if (user.imagePath.isNotEmpty)
                             CircleAvatar(
-                              backgroundImage: FileImage(File(user.imagePath)),
+                              backgroundImage: MemoryImage(AllFunction().stringToUint8List(user.imagePath)),
                             ),
                           sizedBox2,
                           Column(

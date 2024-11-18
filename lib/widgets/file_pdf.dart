@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:file_saver/file_saver.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:ngoka_software/models/functions.dart';
 import 'package:pdf/pdf.dart';
@@ -8,7 +10,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import '../models/class_manager/pay_manager.dart';
 
-void filePdf(List<Pay> pays) async {
+void filePdf(List<Pay> pays,String date) async {
   final pdf = pw.Document();
   final font = await rootBundle.load("fonts/Figtree-Regular.ttf");
   final ttf = pw.Font.ttf(font);
@@ -26,7 +28,7 @@ void filePdf(List<Pay> pays) async {
             pw.Padding(
               padding: const pw.EdgeInsets.only(left: 10),
               child: pw.Text(
-                "FEUILLE DE PAIE",
+                "FEUILLE DE PAIE DU ${date.isEmpty?'':date}",
                 style: pw.TextStyle(font: ttf, fontSize: 20),
               ),
             ),
@@ -451,20 +453,35 @@ void filePdf(List<Pay> pays) async {
       },
     ),
   );
+// Fonction pour obtenir le chemin du dossier parent
+  if (kIsWeb) {
+    // Web: Télécharger le fichier PDF
 
-  // Fonction pour obtenir le chemin du dossier parent
-  final directory = await FilePicker.platform.getDirectoryPath();
+    final fileName = '${pays[0].name}_feuille_de_paie.pdf';
+    Uint8List pdfBytes = await pdf.save();
 
-  if (directory != null) {
-    String folderPath = directory;
+    await FileSaver.instance.saveFile(
+      name: fileName,
+      bytes: pdfBytes,
+      ext: "pdf",
+      mimeType: MimeType.pdf,
+    );
+  } else {
+    // Mobile/Desktop: Sélectionner un répertoire et sauvegarder le fichier
+    final directory = await FilePicker.platform.getDirectoryPath();
 
-    // Enregistrer le fichier PDF dans le dossier de destination
-    final fileName = '${pays[0].name}_bulletin.pdf';
-    final filePath = '$folderPath/$fileName';
+    if (directory != null) {
+      String folderPath = directory;
+      final fileName = '${pays[0].name}_feuille_de_paie.pdf';
+      final filePath = '$folderPath/$fileName';
 
-    // Écrire le contenu du fichier PDF ici
-
-    final file = File(filePath);
-    await file.writeAsBytes(await pdf.save());
+      // Écrire le contenu du fichier PDF
+      final file = File(filePath);
+      await file.writeAsBytes(await pdf.save());
+    } else {
+      // Gestion du cas où aucun répertoire n'est sélectionné
+      print('Aucun répertoire sélectionné.');
+    }
   }
+
 }

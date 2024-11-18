@@ -49,7 +49,7 @@ Widget historyPage(BuildContext context, List<Pay> pays, User user,
                 children: [
                   GestureDetector(
                     onTap: () {
-                      filePdf(pays);
+                      filePdf(pays,'');
                     },
                     child: Container(
                       padding: const EdgeInsets.only(

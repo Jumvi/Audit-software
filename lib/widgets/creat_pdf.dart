@@ -1,10 +1,11 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:file_saver/file_saver.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:printing/printing.dart';
 
 import '../models/class_manager/pay_manager.dart';
 import '../models/class_manager/user_manager.dart';
@@ -52,9 +53,7 @@ void createPdf(Pay pay, User user) async {
   final font = await rootBundle.load("fonts/Figtree-Regular.ttf");
   final ttf = pw.Font.ttf(font);
 
-  final image = pw.MemoryImage(
-    File(user.imagePath).readAsBytesSync(),
-  );
+  final image = pw.MemoryImage(AllFunction().stringToUint8List(user.imagePath));
 
   final signatureImage = pw.MemoryImage(
     (await rootBundle.load(
@@ -683,18 +682,33 @@ void createPdf(Pay pay, User user) async {
   );
 
 // Fonction pour obtenir le chemin du dossier parent
-  final directory = await FilePicker.platform.getDirectoryPath();
+  if (kIsWeb) {
+    // Web: Télécharger le fichier PDF
 
-  if (directory != null) {
-    String folderPath = directory;
-
-    // Enregistrer le fichier PDF dans le dossier de destination
     final fileName = '${pay.name}_paie_${pay.id}.pdf';
-    final filePath = '$folderPath/$fileName';
+    Uint8List pdfBytes = await pdf.save();
 
-    // Écrire le contenu du fichier PDF ici
+    await FileSaver.instance.saveFile(
+      name: fileName,
+      bytes: pdfBytes,
+      ext: "pdf",
+      mimeType: MimeType.pdf,
+    );
+  } else {
+    // Mobile/Desktop: Sélectionner un répertoire et sauvegarder le fichier
+    final directory = await FilePicker.platform.getDirectoryPath();
 
-    final file = File(filePath);
-    await file.writeAsBytes(await pdf.save());
+    if (directory != null) {
+      String folderPath = directory;
+      final fileName = '${pay.name}_paie_${pay.id}.pdf';
+      final filePath = '$folderPath/$fileName';
+
+      // Écrire le contenu du fichier PDF
+      final file = File(filePath);
+      await file.writeAsBytes(await pdf.save());
+    } else {
+      // Gestion du cas où aucun répertoire n'est sélectionné
+      print('Aucun répertoire sélectionné.');
+    }
   }
 }

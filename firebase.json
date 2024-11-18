@@ -1,0 +1,55 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "ngoka-sofware",
+          "appId": "1:242279465197:android:c9d53883be15460929cce4",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "ngoka-sofware",
+          "appId": "1:242279465197:ios:131762b9daf9d2d829cce4",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "macos": {
+        "default": {
+          "projectId": "ngoka-sofware",
+          "appId": "1:242279465197:ios:131762b9daf9d2d829cce4",
+          "uploadDebugSymbols": false,
+          "fileOutput": "macos/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "ngoka-sofware",
+          "configurations": {
+            "android": "1:242279465197:android:c9d53883be15460929cce4",
+            "ios": "1:242279465197:ios:131762b9daf9d2d829cce4",
+            "macos": "1:242279465197:ios:131762b9daf9d2d829cce4",
+            "web": "1:242279465197:web:4ea20ce087759c9e29cce4",
+            "windows": "1:242279465197:web:f2d82abfb03ee01129cce4"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

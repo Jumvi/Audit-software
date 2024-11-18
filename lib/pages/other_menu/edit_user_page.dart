@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +39,8 @@ class _EditUserPageState extends State<EditUserPage> {
   double sumSalary = 0.0;
   bool _isChecked = false;
   String imagePath = '';
+  Uint8List? image;
+  String nationality = '';
   List<User> _users = [];
   bool _isSave = false;
 
@@ -46,6 +49,7 @@ class _EditUserPageState extends State<EditUserPage> {
     name.text = widget.user.name;
     lastName.text = widget.user.lastName;
     number.text = widget.user.number;
+    nationality = widget.user.nationality;
     imagePath = widget.user.imagePath;
     department.text = widget.user.department;
     post.text = widget.user.post;
@@ -54,8 +58,8 @@ class _EditUserPageState extends State<EditUserPage> {
     dailyTransport.text = widget.user.dailyTransport;
     accommodation.text = widget.user.accommodation;
     _isChecked = widget.user.isSign;
-    print(_isChecked);
     sumSalary = double.parse(dailyRate.text ?? "0.0");
+    image = AllFunction().stringToUint8List(imagePath);
     _loadUsers();
     super.initState();
   }
@@ -77,7 +81,9 @@ class _EditUserPageState extends State<EditUserPage> {
         dailyRate.text.isNotEmpty &&
         dailyTransport.text.isNotEmpty &&
         accommodation.text.isNotEmpty) {
-
+      if (image != null) {
+        imagePath = AllFunction().uint8ListToString(image!);
+      }
       final updatedUser = User(
         id: userId,
         name: name.text.trim().toLowerCase(),
@@ -90,6 +96,7 @@ class _EditUserPageState extends State<EditUserPage> {
         dailyRate: dailyRate.text.trim().toLowerCase(),
         dailyTransport: dailyTransport.text.trim().toLowerCase(),
         accommodation: accommodation.text.trim().toLowerCase(),
+        nationality: nationality,
         isSign: _isChecked,
       );
       await MyPreferences.updateUser(updatedUser);
@@ -182,18 +189,18 @@ class _EditUserPageState extends State<EditUserPage> {
                             radius: 50,
                             backgroundColor:
                                 Theme.of(context).colorScheme.inversePrimary,
-                            backgroundImage: imagePath != ''
-                                ? FileImage(
-                                    File(imagePath),
+                            backgroundImage: image != null
+                                ? MemoryImage(
+                                    image!,
                                   )
                                 : null,
                             child: IconButton(
                               onPressed: () async {
-                                imagePath = await AllFunction().getImage();
+                                image = await AllFunction().getImage();
                                 setState(() => imagePath);
                                 if (!mounted) return;
                               },
-                              icon: Icon(imagePath == ''
+                              icon: Icon(imagePath == null
                                   ? CupertinoIcons.photo
                                   : CupertinoIcons.pen),
                             ),

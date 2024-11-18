@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -34,7 +35,10 @@ class _AddUserPageState extends State<AddUserPage> {
 
   double sumSalary = 0.0;
   bool _isChecked = false;
+  bool _isChecked2 = false;
   String imagePath = '';
+  Uint8List? image;
+  String nationality = '';
   List<User> _users = [];
   bool _isSave = false;
 
@@ -57,6 +61,9 @@ class _AddUserPageState extends State<AddUserPage> {
         department.text.isNotEmpty &&
         post.text.isNotEmpty &&
         sumSalary != 0.0) {
+      if (image != null) {
+        imagePath = AllFunction().uint8ListToString(image!);
+      }
       final newUser = User(
         id: _users.length,
         name: name.text.trim().toLowerCase(),
@@ -69,6 +76,7 @@ class _AddUserPageState extends State<AddUserPage> {
         dailyRate: dailyRate.text.trim().toLowerCase(),
         dailyTransport: dailyTransport.text.trim().toLowerCase(),
         accommodation: accommodation.text.trim().toLowerCase(),
+        nationality: nationality,
         isSign: _isChecked,
       );
       await MyPreferences.addUser(newUser);
@@ -154,18 +162,15 @@ class _AddUserPageState extends State<AddUserPage> {
                             radius: 50,
                             backgroundColor:
                                 Theme.of(context).colorScheme.inversePrimary,
-                            backgroundImage: imagePath != ''
-                                ? FileImage(
-                                    File(imagePath),
-                                  )
-                                : null,
+                            backgroundImage:
+                                image != null ? MemoryImage(image!) : null,
                             child: IconButton(
                               onPressed: () async {
-                                imagePath = await AllFunction().getImage();
-                                setState(() => imagePath);
+                                image = await AllFunction().getImage();
+                                setState(() => image);
                                 if (!mounted) return;
                               },
-                              icon: Icon(imagePath == ''
+                              icon: Icon(image == null
                                   ? CupertinoIcons.photo
                                   : CupertinoIcons.pen),
                             ),
@@ -207,6 +212,26 @@ class _AddUserPageState extends State<AddUserPage> {
                               controller: number,
                               title: 'Numéro',
                               placeholder: 'entrez le numéro...',
+                            ),
+                            sizedBox,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                SmolText(text: "Nationalité locale"),
+                                Checkbox(
+                                  value: _isChecked2,
+                                  onChanged: (bool? value) {
+                                    setState(() {
+                                      _isChecked2 = value ?? false;
+                                      if (_isChecked2) {
+                                        nationality = 'N';
+                                      } else {
+                                        nationality = 'E';
+                                      }
+                                    });
+                                  },
+                                ),
+                              ],
                             ),
                           ],
                         ),

@@ -16,12 +16,13 @@ import '../models/functions.dart';
 import '../models/preferences_manager/shared_preferences.dart';
 
 showDialogPay(BuildContext context, User user) {
-  TextEditingController numberOfDaysOfSpecialLeave = TextEditingController();
-  TextEditingController dailyNumber = TextEditingController();
-  TextEditingController salaryAdvance = TextEditingController();
-  TextEditingController ipr = TextEditingController();
-  TextEditingController iere = TextEditingController();
-  TextEditingController advance_15 = TextEditingController();
+  TextEditingController numberOfDaysOfSpecialLeave =
+      TextEditingController(text: '0');
+  TextEditingController dailyNumber = TextEditingController(text: '0');
+  TextEditingController salaryAdvance = TextEditingController(text: '0');
+  // TextEditingController ipr = TextEditingController(text: '0');
+  // TextEditingController iere = TextEditingController(text: '0');
+  TextEditingController advance_15 = TextEditingController(text: '0');
   String salaryMonthly = '';
 
   double sumSalary = 0.0;
@@ -52,6 +53,7 @@ showDialogPay(BuildContext context, User user) {
     double taxableGross = 0.0;
     double CNSS_employee = 0.0;
     double taxableNet = 0.0;
+    double ipr = 0.0;
     double netSalary = 0.0;
     double CNSS_employer = 0.0;
     double total_CNSS = 0.0;
@@ -85,9 +87,26 @@ showDialogPay(BuildContext context, User user) {
 
       taxableNet = taxableGross - CNSS_employee;
 
+      if (user.nationality == 'N') {
+        if (taxableNet <= 0) {
+          ipr = 2000;
+        } else if (taxableNet <= 162000) {
+          ipr = taxableNet * 0.03;
+        } else if (taxableNet <= 1800000) {
+          ipr = 4860 + (taxableNet - 162000) * 0.15;
+        } else if (taxableNet <= 3600000) {
+          ipr = 250560 + (taxableNet - 1800000) * 0.30;
+        } else if (taxableNet <= 14399999) {
+          ipr = 790560 + (taxableNet - 3600000) * 0.40;
+        }
+      } else {
+        ipr = taxableNet * 0.30;
+      }
+
       netSalary = grossSalary -
           CNSS_employee -
-          double.parse(ipr.text) -
+          ipr -
+          // double.parse(ipr.text) -
           double.parse(advance_15.text) -
           double.parse(salaryAdvance.text);
 
@@ -100,8 +119,9 @@ showDialogPay(BuildContext context, User user) {
       onem = taxableGross * 0.002;
 
       totalTaxesToPay = total_CNSS +
-          double.parse(ipr.text) +
-          double.parse(iere.text) +
+          ipr +
+          // double.parse(ipr.text) +
+          // double.parse(iere.text) +
           inpp +
           onem;
 
@@ -120,8 +140,10 @@ showDialogPay(BuildContext context, User user) {
         accommodation: user.accommodation,
         dailyNumber: dailyNumber.text,
         salaryAdvance: salaryAdvance.text,
-        ipr: ipr.text,
-        iere: iere.text,
+        ipr: ipr.toStringAsFixed(2),
+        iere: '0',
+        // ipr: ipr.text,
+        // iere: iere.text,
         advance_15: advance_15.text,
         salaryMonthly: salaryMonthly,
         dailySeniorityRate: dailySeniorityRate,
@@ -295,12 +317,12 @@ showDialogPay(BuildContext context, User user) {
                 payTextInputFrom(context, salaryAdvance, "Avance sur salaire:"),
                 sizedBox,
                 payTextInputFrom(context, advance_15, "15aine:"),
-                sizedBox,
-                payTextInputFrom(context, iere,
-                    "IERE(Indemnité de Résidence et d’Éloignement):"),
-                sizedBox,
-                payTextInputFrom(
-                    context, ipr, "IPR(Impôt Professionnel sur les Revenus):"),
+                // sizedBox,
+                // payTextInputFrom(context, iere,
+                //     "IERE(Indemnité de Résidence et d’Éloignement):"),
+                // sizedBox,
+                // payTextInputFrom(
+                //     context, ipr, "IPR(Impôt Professionnel sur les Revenus):"),
                 const SizedBox(height: 30),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
@@ -309,8 +331,8 @@ showDialogPay(BuildContext context, User user) {
                       onPressed: () {
                         dailyNumber.clear();
                         salaryAdvance.clear();
-                        ipr.clear();
-                        iere.clear();
+                        // ipr.clear();
+                        // iere.clear();
                         advance_15.clear();
 
                         Navigator.of(context).pop();
@@ -368,7 +390,7 @@ Widget payTextInputFrom(
               color: Theme.of(context).colorScheme.onSecondary,
             ),
           ),
-          placeholder: "0",
+          // placeholder: ,
           style: const TextStyle(
             fontFamily: 'Figtree',
             letterSpacing: 0,

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "242279465197",
+    "project_id": "ngoka-sofware",
+    "storage_bucket": "ngoka-sofware.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:242279465197:android:c9d53883be15460929cce4",
+        "android_client_info": {
+          "package_name": "com.bitz.ngoka_software"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBZ1Hz7A69JYjqSQUwB8S4THAIKvzkCnh4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

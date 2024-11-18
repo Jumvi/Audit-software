@@ -14,6 +14,7 @@ class User {
   final String dailyRate;
   final String dailyTransport;
   final String accommodation;
+  final String nationality;
   final bool isSign;
 
   User({
@@ -28,6 +29,7 @@ class User {
     required this.dailyRate,
     required this.dailyTransport,
     required this.accommodation,
+    required this.nationality,
     required this.isSign,
   });
 
@@ -45,6 +47,7 @@ class User {
       'dailyRate': dailyRate,
       'dailyTransport': dailyTransport,
       'accommodation': accommodation,
+      'nationality':nationality,
       'isSign': isSign,
     };
   }
@@ -63,6 +66,7 @@ class User {
       dailyRate: map['dailyRate'] ?? '',
       dailyTransport: map['dailyTransport'] ?? '',
       accommodation: map['accommodation'],
+      nationality: map['nationality']??'',
       isSign: map['isSign'] ?? false,
     );
   }

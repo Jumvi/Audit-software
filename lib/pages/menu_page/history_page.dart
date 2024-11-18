@@ -335,7 +335,11 @@ class _HistoryPageState extends State<HistoryPage> {
                             ? filePdf(
                                 _selectedPayIds.isEmpty
                                     ? _pays
-                                    : downloadSelected(_pays, _selectedPayIds),
+                                    : downloadSelected(
+                                        _pays,
+                                        _selectedPayIds,
+                                      ),
+                                '',
                               )
                             : filePdf(
                                 _selectedPayIds.isEmpty
@@ -343,6 +347,7 @@ class _HistoryPageState extends State<HistoryPage> {
                                     : downloadSelected(
                                         filterByDate(_pays, "1/$dropdownType"),
                                         _selectedPayIds),
+                                dropdownType,
                               );
                       },
                       child: Container(

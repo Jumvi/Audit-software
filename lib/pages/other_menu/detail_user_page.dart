@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'package:provider/provider.dart';
 import '../../generated/assets.dart';
 import '../../models/class_manager/pay_manager.dart';
 import '../../models/class_manager/user_manager.dart';
+import '../../models/functions.dart';
 import '../../models/preferences_manager/ProviderManager.dart';
 import '../../models/preferences_manager/shared_preferences.dart';
 import '../../widgets/bold_text.dart';
@@ -33,6 +35,7 @@ class _DetailUserPageState extends State<DetailUserPage>
   String name = '';
   String lastName = '';
   String number = '';
+  String nationality = '';
 
   String department = '';
   String post = '';
@@ -44,6 +47,7 @@ class _DetailUserPageState extends State<DetailUserPage>
   bool _isChecked = false;
 
   String imagePath = '';
+  Uint8List? image;
   List<Pay> _pays = [];
 
   // List<User> _users = [];
@@ -55,6 +59,8 @@ class _DetailUserPageState extends State<DetailUserPage>
     lastName = widget.user.lastName;
     number = widget.user.number;
     imagePath = widget.user.imagePath;
+    nationality = widget.user.nationality;
+    print(nationality);
     department = widget.user.department;
     post = widget.user.post;
     registrationNumber = widget.user.registrationNumber;
@@ -62,6 +68,7 @@ class _DetailUserPageState extends State<DetailUserPage>
     dailyTransport = widget.user.dailyTransport;
     accommodation = widget.user.accommodation;
     _isChecked = widget.user.isSign;
+    image = AllFunction().stringToUint8List(imagePath);
     _loadPays();
     _controller = AnimationController(
       duration: const Duration(milliseconds: 500),
@@ -219,12 +226,12 @@ class _DetailUserPageState extends State<DetailUserPage>
                                       backgroundColor: Theme.of(context)
                                           .colorScheme
                                           .inversePrimary,
-                                      backgroundImage: imagePath != ''
-                                          ? FileImage(
-                                              File(imagePath),
+                                      backgroundImage: image != null
+                                          ? MemoryImage(
+                                            image!,
                                             )
                                           : null,
-                                      child: imagePath == ''
+                                      child: image == null
                                           ? const Icon(CupertinoIcons.photo)
                                           : null,
                                     ),
@@ -283,6 +290,8 @@ class _DetailUserPageState extends State<DetailUserPage>
                                           ),
                                         ],
                                       ),
+                                      sizedBox,
+                                      nationality == 'N'?  SmolText(text: 'Nationalité locale'):SmolText(text: 'Nationalité étrangere'),
                                     ],
                                   ),
                                 ),
