@@ -12,6 +12,7 @@ import '../../generated/assets.dart';
 import '../../models/class_manager/user_manager.dart';
 import '../../models/functions.dart';
 import '../../widgets/bold_text.dart';
+import '../../widgets/lign.dart';
 import '../../widgets/my_text_field.dart';
 import '../../widgets/variables.dart';
 
@@ -41,10 +42,16 @@ class _AddUserPageState extends State<AddUserPage> {
   String nationality = '';
   List<User> _users = [];
   bool _isSave = false;
+  List<String> statusStateList = [
+    "National",
+    "Assimilé",
+  ];
+  String stateStatus = "";
 
   @override
   void initState() {
     _loadUsers();
+    stateStatus = statusStateList[0];
     super.initState();
   }
 
@@ -70,13 +77,14 @@ class _AddUserPageState extends State<AddUserPage> {
         lastName: lastName.text.trim().toLowerCase(),
         number: number.text.trim().toLowerCase(),
         imagePath: imagePath,
+        stateStatus: stateStatus,
         department: department.text.trim().toLowerCase(),
         post: post.text.trim().toLowerCase(),
         registrationNumber: registrationNumber.text.trim().toLowerCase(),
         dailyRate: dailyRate.text.trim().toLowerCase(),
         dailyTransport: dailyTransport.text.trim().toLowerCase(),
         accommodation: accommodation.text.trim().toLowerCase(),
-        nationality: nationality,
+        // nationality: nationality,
         isSign: _isChecked,
       );
       await MyPreferences.addUser(newUser);
@@ -217,22 +225,79 @@ class _AddUserPageState extends State<AddUserPage> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                SmolText(text: "Nationalité locale"),
-                                Checkbox(
-                                  value: _isChecked2,
-                                  onChanged: (bool? value) {
+                                SmolText(text: 'Status État'),
+                                sizedBox3,
+                                PopupMenuButton<int>(
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: borderRadius_3),
+                                  color:
+                                      Theme.of(context).colorScheme.background,
+                                  padding: const EdgeInsets.all(0),
+                                  elevation: 10,
+                                  itemBuilder: (context) => List.generate(
+                                    statusStateList.length,
+                                    (index) => PopupMenuItem<int>(
+                                      value: index,
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Container(
+                                            padding: const EdgeInsets.only(
+                                              top: 5,
+                                              bottom: 5,
+                                              left: 10,
+                                              right: 10,
+                                            ),
+                                            margin: const EdgeInsets.only(
+                                                top: 5, bottom: 5),
+                                            child: SmolText(
+                                                text: statusStateList[index]),
+                                          ),
+                                          const Lign(indent: 0, endIndent: 0),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  onSelected: (value) async {
                                     setState(() {
-                                      _isChecked2 = value ?? false;
-                                      if (_isChecked2) {
-                                        nationality = 'N';
-                                      } else {
-                                        nationality = 'E';
-                                      }
+                                      stateStatus = statusStateList[value];
                                     });
                                   },
+                                  child: Container(
+                                      padding: EdgeInsets.all(10),
+                                      decoration: BoxDecoration(
+                                        borderRadius: borderRadius_3,
+                                        border: Border.all(
+                                          width: 0.5,
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSecondary,
+                                        ),
+                                      ),
+                                      child: SmolText(text: stateStatus)),
                                 ),
                               ],
                             ),
+                            // Row(
+                            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            //   children: [
+                            //     SmolText(text: "Nationalité locale"),
+                            //     Checkbox(
+                            //       value: _isChecked2,
+                            //       onChanged: (bool? value) {
+                            //         setState(() {
+                            //           _isChecked2 = value ?? false;
+                            //           if (_isChecked2) {
+                            //             nationality = 'N';
+                            //           } else {
+                            //             nationality = 'E';
+                            //           }
+                            //         });
+                            //       },
+                            //     ),
+                            //   ],
+                            // ),
                           ],
                         ),
                       ),

@@ -35,7 +35,7 @@ class _DetailUserPageState extends State<DetailUserPage>
   String name = '';
   String lastName = '';
   String number = '';
-  String nationality = '';
+  // String nationality = '';
 
   String department = '';
   String post = '';
@@ -59,8 +59,8 @@ class _DetailUserPageState extends State<DetailUserPage>
     lastName = widget.user.lastName;
     number = widget.user.number;
     imagePath = widget.user.imagePath;
-    nationality = widget.user.nationality;
-    print(nationality);
+    // nationality = widget.user.nationality;
+    // print(nationality);
     department = widget.user.department;
     post = widget.user.post;
     registrationNumber = widget.user.registrationNumber;
@@ -291,7 +291,7 @@ class _DetailUserPageState extends State<DetailUserPage>
                                         ],
                                       ),
                                       sizedBox,
-                                      nationality == 'N'?  SmolText(text: 'Nationalité locale'):SmolText(text: 'Nationalité étrangere'),
+                                      // nationality == 'N'?  SmolText(text: 'Nationalité locale'):SmolText(text: 'Nationalité étrangere'),
                                     ],
                                   ),
                                 ),

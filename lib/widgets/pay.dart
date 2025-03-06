@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,12 @@ showDialogPay(BuildContext context, User user) {
   // TextEditingController ipr = TextEditingController(text: '0');
   // TextEditingController iere = TextEditingController(text: '0');
   TextEditingController advance_15 = TextEditingController(text: '0');
+  TextEditingController healthcareInputField = TextEditingController(text: '0');
+  TextEditingController familyBenefitInputField = TextEditingController(text: '0');
+  TextEditingController exchangeRateInputField = TextEditingController();
+  TextEditingController bonusInputField = TextEditingController(text: '0');
+  TextEditingController otherBenefitsInputField = TextEditingController(text: '0');
+  TextEditingController overtimeHoursInputField = TextEditingController(text: '0');
   String salaryMonthly = '';
 
   double sumSalary = 0.0;
@@ -34,7 +41,7 @@ showDialogPay(BuildContext context, User user) {
   }
 
   List<String> initMenu = [
-    "CDF",
+    // "CDF",
     "\$",
   ];
   String devise = initMenu[0];
@@ -60,8 +67,29 @@ showDialogPay(BuildContext context, User user) {
     double inpp = 0.0;
     double onem = 0.0;
     double totalTaxesToPay = 0.0;
+    double taxableBasis = 0.0;
+    double extraLegalTranches = 0.0;
+    double extraLegalTranchesAccomodation = 0.0;
+    double extraLegalTranchesFamilyBenefits = 0.0;
+    double extraLegalTranchesTransport = 0.0;
 
     if (dailyNumber.text.isNotEmpty) {
+      double? healthcare = healthcareInputField.text.isNotEmpty
+          ? double.parse(healthcareInputField.text)
+          : 0.0;
+      double? familyBenefit = familyBenefitInputField.text.isNotEmpty
+          ? double.parse(familyBenefitInputField.text)
+          : 0.0;
+      double? bonus = bonusInputField.text.isNotEmpty
+          ? double.parse(bonusInputField.text)
+          : 0.0;
+      double? otherBenefits = otherBenefitsInputField.text.isNotEmpty
+          ? double.parse(otherBenefitsInputField.text)
+          : 0.0;
+      double? overtimeHours = overtimeHoursInputField.text.isNotEmpty
+          ? double.parse(overtimeHoursInputField.text)
+          : 0.0;
+
       dailySeniorityRate = double.parse(user.dailyRate) * 0.03;
 
       monthlyBasicSalary =
@@ -79,36 +107,125 @@ showDialogPay(BuildContext context, User user) {
           double.parse(user.accommodation) +
           monthlyTransport +
           monthlySeniority +
-          leaveOfAbsence;
+          leaveOfAbsence +
+          healthcare +
+          familyBenefit +
+          overtimeHours;
 
-      taxableGross = grossSalary + monthlySeniority + leaveOfAbsence;
-
+      taxableGross = grossSalary +
+          monthlySeniority +
+          bonus +
+          otherBenefits +
+          overtimeHours;
       CNSS_employee = taxableGross * 0.05;
-
       taxableNet = taxableGross - CNSS_employee;
+      taxableBasis = taxableNet * 0.95;
 
-      if (user.nationality == 'N') {
-        if (taxableNet <= 0) {
-          ipr = 2000;
-        } else if (taxableNet <= 162000) {
-          ipr = taxableNet * 0.03;
-        } else if (taxableNet <= 1800000) {
-          ipr = 4860 + (taxableNet - 162000) * 0.15;
-        } else if (taxableNet <= 3600000) {
-          ipr = 250560 + (taxableNet - 1800000) * 0.30;
-        } else if (taxableNet <= 14399999) {
-          ipr = 790560 + (taxableNet - 3600000) * 0.40;
+      CNSS_employer = taxableGross * 0.13;
+      total_CNSS = CNSS_employee + CNSS_employer;
+      inpp = taxableGross * 0.03;
+      onem = taxableGross * 0.002;
+      // totalTaxesToPay = total_CNSS + ipr + inpp + onem;
+
+      // if (user.nationality == 'N') {
+      //   if (taxableNet <= 0) {
+      //     ipr = 2000;
+      //   } else if (taxableNet <= 162000) {
+      //     ipr = taxableNet * 0.03;
+      //   } else if (taxableNet <= 1800000) {
+      //     ipr = 4860 + (taxableNet - 162000) * 0.15;
+      //   } else if (taxableNet <= 3600000) {
+      //     ipr = 250560 + (taxableNet - 1800000) * 0.30;
+      //   } else if (taxableNet <= 14399999) {
+      //     ipr = 790560 + (taxableNet - 3600000) * 0.40;
+      //   }
+      // } else {
+      //   ipr = taxableNet * 0.30;
+      // }
+      // CALCUL IPR
+      if (user.stateStatus == "National") {
+        log("** stateStatus: ${user.stateStatus.toString()}");
+
+        double taxableNetInCDF =
+            taxableNet * double.parse(exchangeRateInputField.text);
+
+        log("** taxableNetInCDF: ${taxableNetInCDF.toString()}");
+        if (taxableNetInCDF <= 14399999 && taxableNetInCDF > 3600000) {
+          log("** taxableNetInCDF <= 14399999: ${taxableNetInCDF.toString()}");
+          ipr = 790560 + ((taxableNetInCDF - 3600000) * 0.4);
         }
-      } else {
-        ipr = taxableNet * 0.30;
+
+        if (taxableNetInCDF <= 3600000 && taxableNetInCDF > 1800000) {
+          log("** taxableNetInCDF <= 3600000: ${taxableNetInCDF.toString()}");
+          ipr = 250560 + ((taxableNetInCDF - 1800000) * 0.3);
+        }
+
+        if (taxableNetInCDF <= 1800000 && taxableNetInCDF > 162000) {
+          log("** taxableNetInCDF <= 1800000: ${taxableNetInCDF.toString()}");
+          ipr = 4860 + ((taxableNetInCDF - 16200) * 0.15);
+        }
+
+        if (taxableNetInCDF <= 162000 && taxableNetInCDF > 0) {
+          log("** taxableNetInCDF <= 162000: ${taxableNetInCDF.toString()}");
+          ipr = taxableNetInCDF * 0.3;
+        }
+
+        if (taxableNetInCDF <= 0) {
+          log("** taxableNetInCDF <= 0: ${taxableNetInCDF.toString()}");
+          ipr = 2000;
+        }
+        log("** ipr: ${ipr.toString()}");
       }
+
+      if (user.stateStatus == "Assimilé") {
+        log("** stateStatus: ${user.stateStatus.toString()}");
+
+        double taxableNetInCDF =
+            taxableNet * double.parse(exchangeRateInputField.text);
+        ipr = taxableNetInCDF * 0.3;
+      }
+
+      // get two ranges after comma sign
+      ipr = ipr.truncateToDouble();
+
+      totalTaxesToPay = total_CNSS +
+          (ipr / double.parse(exchangeRateInputField.text)) +
+          // double.parse(ipr.text) +
+          // double.parse(iere.text) +
+          inpp +
+          onem;
+      // Check Taux de logement
+      if (taxableGross * 0.3 < double.parse(user.accommodation)) {
+        extraLegalTranchesAccomodation =
+            ((taxableGross * 0.3) - double.parse(user.accommodation)) * (-1);
+        log("*** extraLegalTranches Logement: ${extraLegalTranchesAccomodation.toString()}");
+      }
+
+      // Check Taux allocation familliale
+      if (taxableGross * 0.3 < (familyBenefit)) {
+        extraLegalTranchesFamilyBenefits =
+            ((taxableGross * 0.3) - familyBenefit) * (-1);
+        log("*** extraLegalTranches Allocation familliale: ${extraLegalTranchesFamilyBenefits.toString()}");
+      }
+
+      // Check Taux transport
+      if (taxableGross * 0.3 < (monthlyTransport)) {
+        extraLegalTranchesTransport =
+            ((taxableGross * 0.3) - monthlyTransport) * (-1);
+        log("*** extraLegalTranches Transport: ${extraLegalTranchesTransport.toString()}");
+      }
+
+      // Total Tranches Extra-Légales
+      extraLegalTranches = extraLegalTranchesTransport +
+          extraLegalTranchesFamilyBenefits +
+          extraLegalTranchesAccomodation;
 
       netSalary = grossSalary -
           CNSS_employee -
-          ipr -
-          // double.parse(ipr.text) -
+          (ipr / double.parse(exchangeRateInputField.text)) -
           double.parse(advance_15.text) -
-          double.parse(salaryAdvance.text);
+          double.parse(salaryAdvance.text) +
+          extraLegalTranches;
 
       CNSS_employer = taxableGross * 0.13;
 
@@ -118,12 +235,6 @@ showDialogPay(BuildContext context, User user) {
 
       onem = taxableGross * 0.002;
 
-      totalTaxesToPay = total_CNSS +
-          ipr +
-          // double.parse(ipr.text) +
-          // double.parse(iere.text) +
-          inpp +
-          onem;
 
       final newPay = Pay(
         id: _pays.length,
@@ -161,6 +272,17 @@ showDialogPay(BuildContext context, User user) {
         inpp: inpp,
         onem: onem,
         totalTaxesToPay: totalTaxesToPay,
+        taxableBasis: taxableBasis,
+        extraLegalTranches: extraLegalTranches,
+        extraLegalTranchesAccomodation: extraLegalTranchesAccomodation,
+        extraLegalTranchesFamilyBenefits: extraLegalTranchesFamilyBenefits,
+        extraLegalTranchesTransport: extraLegalTranchesTransport,
+        exchangeRate: double.parse(exchangeRateInputField.text),
+        healthcare: healthcare,
+        familyBenefit: familyBenefit,
+        bonus: bonus,
+        otherBenefits: otherBenefits,
+        overtimeHours: overtimeHours,
         date: _selectedDate!,
         devise: devise,
       );
@@ -311,12 +433,30 @@ showDialogPay(BuildContext context, User user) {
                 sizedBox,
                 payTextInputFrom(context, dailyNumber, "Nbre de jrs (j):"),
                 sizedBox,
+                payTextInputFrom(
+                    context, exchangeRateInputField, "Taux devise(1 USD =)"),
+                sizedBox,
                 payTextInputFrom(context, numberOfDaysOfSpecialLeave,
                     "Nbre de jrs congé de circonstance:"),
                 sizedBox,
                 payTextInputFrom(context, salaryAdvance, "Avance sur salaire:"),
                 sizedBox,
                 payTextInputFrom(context, advance_15, "15aine:"),
+                sizedBox,
+                payTextInputFrom(
+                    context, familyBenefitInputField, "Allocation familiale:"),
+                sizedBox,
+                payTextInputFrom(
+                    context, healthcareInputField, "Soins médicaux:"),
+                sizedBox,
+                payTextInputFrom(context, bonusInputField, "Prime:"),
+                sizedBox,
+                payTextInputFrom(context, overtimeHoursInputField,
+                    "Heures supplémentaires:"),
+                sizedBox,
+                payTextInputFrom(
+                    context, otherBenefitsInputField, "Autre avantages:"),
+                sizedBox,
                 // sizedBox,
                 // payTextInputFrom(context, iere,
                 //     "IERE(Indemnité de Résidence et d’Éloignement):"),

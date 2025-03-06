@@ -40,7 +40,7 @@ dependencies:
   shared_preferences: ^2.3.2
   file_picker: ^8.1.2
   dotted_border: ^2.1.0
-  syncfusion_flutter_charts: ^26.2.10
+  syncfusion_flutter_charts: ^27.2.2
   pdf: ^3.11.1
   printing: ^5.13.2
   path: ^1.9.0

@@ -49,7 +49,6 @@ void createPdf(Pay pay, User user) async {
   String netSalary = AllFunction().formatDouble(pay.netSalary);
 
   String date = AllFunction().formatDateTime(pay.date);
-
   final font = await rootBundle.load("fonts/Figtree-Regular.ttf");
   final ttf = pw.Font.ttf(font);
 
@@ -57,10 +56,11 @@ void createPdf(Pay pay, User user) async {
 
   final signatureImage = pw.MemoryImage(
     (await rootBundle.load(
-            user.isSign ? 'assets/sign_true.png' : 'assets/sign_false.png'))
+        user.isSign ? 'assets/sign_true.png' : 'assets/sign_false.png'))
         .buffer
         .asUint8List(),
   );
+
 
   pdf.addPage(
     pw.Page(

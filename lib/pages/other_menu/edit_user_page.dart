@@ -40,16 +40,19 @@ class _EditUserPageState extends State<EditUserPage> {
   bool _isChecked = false;
   String imagePath = '';
   Uint8List? image;
-  String nationality = '';
+  // String nationality = '';
   List<User> _users = [];
   bool _isSave = false;
+
+  String stateStatus = "";
 
   @override
   void initState() {
     name.text = widget.user.name;
     lastName.text = widget.user.lastName;
     number.text = widget.user.number;
-    nationality = widget.user.nationality;
+    // nationality = widget.user.nationality;
+    imagePath = widget.user.imagePath;
     imagePath = widget.user.imagePath;
     department.text = widget.user.department;
     post.text = widget.user.post;
@@ -90,13 +93,14 @@ class _EditUserPageState extends State<EditUserPage> {
         lastName: lastName.text.trim().toLowerCase(),
         number: number.text.trim().toLowerCase(),
         imagePath: imagePath,
+        stateStatus: stateStatus,
         department: department.text.trim().toLowerCase(),
         post: post.text.trim().toLowerCase(),
         registrationNumber: registrationNumber.text.trim().toLowerCase(),
         dailyRate: dailyRate.text.trim().toLowerCase(),
         dailyTransport: dailyTransport.text.trim().toLowerCase(),
         accommodation: accommodation.text.trim().toLowerCase(),
-        nationality: nationality,
+        // nationality: nationality,
         isSign: _isChecked,
       );
       await MyPreferences.updateUser(updatedUser);

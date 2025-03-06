@@ -10,12 +10,14 @@ class SmolText extends StatelessWidget {
     this.size,
     this.textAlign,
     this.decoration,
+    this.fontWeight,
     required this.text,
   });
   final String? text;
   Color? color ;
   int? maxLines ;
   TextAlign? textAlign;
+  FontWeight? fontWeight;
   double? size;
   TextDecoration? decoration = TextDecoration.none;
   @override
@@ -29,7 +31,7 @@ class SmolText extends StatelessWidget {
         letterSpacing: 0,
         color: color,
         decoration: decoration,
-        fontWeight: FontWeight.normal,
+        fontWeight: fontWeight ?? FontWeight.normal,
       ),
       textAlign: textAlign,
     );

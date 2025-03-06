@@ -350,7 +350,7 @@ void filePdf(List<Pay> pays,String date) async {
                             width: 60,
                             alignment: pw.Alignment.center,
                             child: pw.Text(
-                              pay.ipr,
+                              (double.parse(pay.ipr) / pay.exchangeRate).toString(),
                               style: pw.TextStyle(font: ttf, fontSize: 11),
                             ),
                           ),

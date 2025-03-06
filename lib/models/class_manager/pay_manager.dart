@@ -37,6 +37,18 @@ class Pay {
   final double onem;
   final double totalTaxesToPay;
 
+  final double taxableBasis;
+  final double extraLegalTranches;
+  final double extraLegalTranchesTransport;
+  final double extraLegalTranchesFamilyBenefits;
+  final double extraLegalTranchesAccomodation;
+  final double exchangeRate;
+  final double healthcare;
+  final double familyBenefit;
+  final double bonus;
+  final double otherBenefits;
+  final double overtimeHours;
+
   final DateTime date;
   final String devise;
 
@@ -74,6 +86,19 @@ class Pay {
     required this.inpp,
     required this.onem,
     required this.totalTaxesToPay,
+
+    required this.taxableBasis,
+    required this.extraLegalTranches,
+    required this.extraLegalTranchesTransport,
+    required this.extraLegalTranchesFamilyBenefits,
+    required this.extraLegalTranchesAccomodation,
+    required this.exchangeRate,
+    required this.healthcare,
+    required this.familyBenefit,
+    required this.bonus,
+    required this.otherBenefits,
+    required this.overtimeHours,
+
     required this.date,
     required this.devise,
   });
@@ -114,6 +139,18 @@ class Pay {
       'inpp': inpp,
       'onem': onem,
       'totalTaxesToPay': totalTaxesToPay,
+
+      'taxableBasis': taxableBasis,
+      'extraLegalTranches': extraLegalTranches,
+      'extraLegalTranchesTransport': extraLegalTranchesTransport,
+      'extraLegalTranchesFamilyBenefits': extraLegalTranchesFamilyBenefits,
+      'extraLegalTranchesAccomodation': extraLegalTranchesAccomodation,
+      'exchangeRate': exchangeRate,
+      'healthcare': healthcare,
+      'familyBenefit': familyBenefit,
+      'bonus': bonus,
+      'overtimeHours': overtimeHours,
+      'otherBenefits': otherBenefits,
       'date': date.toIso8601String(),
       'devise': devise
     };
@@ -155,6 +192,19 @@ class Pay {
       inpp: map['inpp'] ?? 0.0,
       onem: map['onem'] ?? 0.0,
       totalTaxesToPay: map['totalTaxesToPay'] ?? 0.0,
+      taxableBasis: map['taxableBasis'] ?? 0.0,
+      extraLegalTranches: map['extraLegalTranches'] ?? 0.0,
+      extraLegalTranchesAccomodation:
+      map['extraLegalTranchesAccomodation'] ?? 0.0,
+      extraLegalTranchesFamilyBenefits:
+      map['extraLegalTranchesFamilyBenefits'] ?? 0.0,
+      extraLegalTranchesTransport: map['extraLegalTranchesTransport'] ?? 0.0,
+      healthcare: map['healthcare'] ?? 0.0,
+      familyBenefit: map['familyBenefit'] ?? 0.0,
+      bonus: map['bonus'] ?? 0.0,
+      otherBenefits: map['otherBenefits'] ?? 0.0,
+      overtimeHours: map['overtimeHours'] ?? 0.0,
+      exchangeRate: map['exchangeRate'] ?? 0.0,
       date: DateTime.parse(map['date']),
       devise: map['devise'] ?? 'CDF',
     );
